@@ -1,0 +1,40 @@
+"""Command line: rank the sample backlog, lint a story, show funnel metrics.
+
+  PYTHONPATH=src python -m pogs.cli rice data/clinicflow_backlog.csv
+  PYTHONPATH=src python -m pogs.cli funnel data/clinicflow_events.csv
+  PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
+"""
+import sys
+
+from pogs import metrics, prioritize, stories
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    cmd = argv[0]
+    if cmd == "rice":
+        items = prioritize.load_items(argv[1])
+        for i, s in prioritize.rank(items):
+            print(f"{s:8.0f}  {i.id}  {i.title}  [{i.moscow}, confidence {i.confidence}]")
+        for w in prioritize.moscow_warnings(items) + prioritize.confidence_flags(items):
+            print("WARN", w)
+        return 0
+    if cmd == "funnel":
+        ev = metrics.load_events(argv[1])
+        for step, n, rate in metrics.funnel(ev, ["signup", "connect_calendar", "send_first_reminder"]):
+            print(f"{step:22s} {n:5d}  {rate:6.1%}")
+        print("7-day activation:", metrics.activation_rate(ev, "signup", "send_first_reminder", 7))
+        print("weekly retention:", metrics.weekly_retention(ev, "signup", "send_reminder", 4))
+        return 0
+    if cmd == "story":
+        rep = stories.lint_story(argv[1], argv[2:])
+        print("OK" if rep.ok else "\n".join("- " + p for p in rep.problems))
+        return 0 if rep.ok else 1
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

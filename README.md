@@ -1,0 +1,62 @@
+# Product Owner Guidebook
+
+A free, day-by-day path from "what does a product owner do?" to running discovery, metrics and stakeholder decisions.
+Fifteen lessons are ready. A new one lands every day. Each lesson has a worked example, exercises, self-checks,
+common mistakes, free resources, and the sources for every framework claim.
+
+**Live dashboard (built by the Day 11 code, synthetic data):** https://vinithaappanna.github.io/product-owner-guidebook/dashboard.html
+
+## Start here
+1. Read [`guides/what-to-learn.md`](guides/what-to-learn.md) to see the skills map and levels.
+2. Do one lesson a day. Each takes 45 to 120 minutes, with the output saved in your own notes or fork.
+3. After Day 15, build a capstone ([`guides/capstone-ideas.md`](guides/capstone-ideas.md)) and use [`guides/what-to-present.md`](guides/what-to-present.md) to show your work.
+
+## Lessons
+| Day | Lesson | Level | Output |
+|---|---|---|---|
+| 1 | [What a product owner is accountable for](lessons/day-01-what-a-product-owner-does.md) | Foundations | Role charter |
+| 2 | [The agile mindset in practice](lessons/day-02-agile-mindset.md) | Foundations | Ranked principles |
+| 3 | [Talk to customers without leading them](lessons/day-03-talk-to-customers.md) | Foundations | Interview guide and notes |
+| 4 | [Jobs to be done and problem statements](lessons/day-04-jobs-to-be-done.md) | Foundations | Job and problem statements |
+| 5 | [Vision, Product Goal, outcomes vs outputs](lessons/day-05-vision-and-product-goal.md) | Foundations | Product Goal with metric |
+| 6 | [User stories that pass INVEST](lessons/day-06-user-stories.md) | Practitioner | Five linted stories |
+| 7 | [Acceptance criteria and the Definition of Done](lessons/day-07-acceptance-criteria-and-dod.md) | Practitioner | Criteria and a DoD |
+| 8 | [Story mapping and slicing a release](lessons/day-08-story-mapping-and-slicing.md) | Practitioner | Story map and slice |
+| 9 | [The Product Backlog and refinement](lessons/day-09-the-product-backlog-and-refinement.md) | Practitioner | Refined backlog |
+| 10 | [Prioritization: RICE, MoSCoW, Kano](lessons/day-10-prioritization.md) | Practitioner | Ranked backlog with reasons |
+| 11 | [Metrics, funnels and your first dashboard](lessons/day-11-metrics-and-dashboards.md) | Practitioner | Dashboard and readout |
+| 12 | [OKRs that measure outcomes](lessons/day-12-okrs.md) | Practitioner | Graded OKR set |
+| 13 | [Continuous discovery and the four risks](lessons/day-13-discovery-and-risk.md) | Advanced | Opportunity tree and risk table |
+| 14 | [Sprint events and stakeholders](lessons/day-14-sprints-and-stakeholders.md) | Advanced | Review agenda and map |
+| 15 | [Capstone and a five-minute readout](lessons/day-15-capstone-and-presenting.md) | Advanced | Product pack |
+
+What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 16 to 60 are planned).
+
+## Also in the repo
+- [`RESOURCES.md`](RESOURCES.md): free tutorials, videos and dashboard tools, each with what it is good for.
+- [`SOURCES.md`](SOURCES.md): every framework source, what the guide relies on it for, read on 2026-11-29.
+- [`templates/`](templates/): product brief, interview guide, user story, OKR, decision log, backlog CSV.
+- [`src/pogs/`](src/pogs/): small, readable Python helpers (RICE and MoSCoW, story linter, funnel/retention metrics, OKR checker, dashboard builder). Standard library only.
+- [`data/`](data/): synthetic ClinicFlow backlog and event log. ClinicFlow is a fictional product. No real people, patients or companies.
+
+## Try the code
+```bash
+pip install -r requirements.txt           # pytest only
+PYTHONPATH=src python -m pogs.cli rice data/clinicflow_backlog.csv
+PYTHONPATH=src python -m pogs.cli funnel data/clinicflow_events.csv
+PYTHONPATH=src python -m pogs.dashboard   # writes docs/dashboard.html
+PYTHONPATH=src python -m pytest -q
+python scripts/check_curriculum.py        # the quality gate for lessons
+```
+
+## How the content is kept honest
+- Framework claims cite a source ID (for example [S10]) that must exist in `SOURCES.md`. CI fails otherwise.
+- Every link in a lesson must be listed in `SOURCES.md` or `RESOURCES.md`, where it was checked.
+- Where this guide gives its own advice or a heuristic (for example a size limit on stories), the lesson says so.
+- Lessons about law, regulation or money tell you to confirm with an expert in your jurisdiction. This guide is education, not legal, financial or medical advice.
+- Videos are linked from channel pages confirmed to exist, but the author has not watched them in full. See `RESOURCES.md`.
+
+## Contributing
+Corrections are welcome as issues or pull requests. Keep the lesson structure, cite sources, and run the checks above.
+
+MIT licensed.

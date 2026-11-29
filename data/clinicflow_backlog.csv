@@ -1,0 +1,11 @@
+id,title,reach,impact,confidence,effort,moscow
+CF-01,Two-way SMS appointment confirmation,1800,high,high,2,must
+CF-02,Waitlist auto-fill when a slot is cancelled,600,massive,medium,3,should
+CF-03,Reminder timing chosen per patient,1800,low,low,1,could
+CF-04,Spanish and Vietnamese reminder templates,700,high,medium,1,should
+CF-05,Staff dashboard of daily no-shows,40,medium,high,1,should
+CF-06,Calendar sync for providers,120,medium,medium,2,could
+CF-07,Patient self-reschedule link,1500,high,medium,3,must
+CF-08,Custom branding per clinic,25,minimal,high,2,could
+CF-09,Weekly no-show report email,40,low,high,0.5,could
+CF-10,Consent and opt-out handling for texts,1800,massive,high,1,must

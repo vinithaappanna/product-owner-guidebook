@@ -1,0 +1,28 @@
+# Roadmap: Days 16 and beyond
+
+One new lesson is added every day from 2026-11-30. The queue below is the plan. It can change as the
+guide learns what readers need. Each new lesson must pass `scripts/check_curriculum.py`, cite only
+sources listed in `SOURCES.md` (add and read a source first), and keep the Day 1 to 15 structure.
+Lessons that make claims about law, regulation, pricing or statistics must cite a primary source or say
+plainly that the reader must confirm with an expert.
+
+## Track A: Craft (Days 16 to 30)
+16 Writing a one-page product brief | 17 SQL for product questions | 18 Instrumentation and event naming | 19 A/B test basics and common errors | 20 Experiment design and sample size reasoning | 21 Technical fluency: APIs and data models | 22 Working with engineering: estimates and trade-offs | 23 Roadmaps: now, next, later | 24 Technical debt and quality | 25 Accessibility basics | 26 Privacy by design for product owners | 27 Security and risk conversations | 28 Retrospectives that change something | 29 Handling conflicting stakeholders | 30 Month-one review and portfolio check
+
+## Track B: Strategy (Days 31 to 45)
+31 Product strategy and choices | 32 Competitive analysis without copying | 33 Unit economics for POs | 34 Pricing and packaging basics | 35 Go-to-market and launches | 36 Customer support as a research source | 37 Build, buy or partner | 38 Platform and API products | 39 Metrics trees and diagnostic analysis | 40 Cohort analysis and segmentation | 41 Forecasting and planning under uncertainty | 42 Writing a strategy memo | 43 Presenting to executives | 44 Saying no | 45 Strategy case study
+
+## Track C: Domains and advanced topics (Days 46 to 60)
+46 Healthcare: how a claim moves from visit to payment | 47 Healthcare: prior authorization and denials | 48 Healthcare: privacy and consent basics | 49 Fintech: payments and ledgers | 50 Fintech: fraud, risk and false positives | 51 Lending and fair-treatment questions | 52 Regulated products and change control | 53 AI products: evaluation, failure modes, human oversight | 54 Data products and quality | 55 Managing multiple teams | 56 Leading without authority | 57 Coaching other product owners | 58 Interview preparation | 59 Portfolio review | 60 Your 90-day plan in a new role
+
+After Day 60 the guide moves to a rotating set of case studies and deep dives, still one per day.
+
+## Backlog of repo improvements
+Add a lesson index page with progress tracking | translate to other languages | a printable workbook | more capstone datasets (claims, payments) | reader-submitted corrections via issues.
+
+## Daily update routine (for maintainers)
+1. Take the next number in the queue. Read primary sources and add them to `SOURCES.md` with IDs.
+2. Write the lesson from the template of Day 6 (all required sections, a worked example, three or more exercise steps, three or more self-checks).
+3. Add code or data only when it teaches something, with tests.
+4. Update the table in `README.md` and mark the lesson done here.
+5. `PYTHONPATH=src python -m pytest -q`, then `scripts/safe_commit.sh "Day N: title"`, push, check CI.
