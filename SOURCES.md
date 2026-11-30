@@ -30,6 +30,7 @@ lesson cites an ID that is not listed here.
 | S21 | [Scrum Guide, Product Owner and Sprint Planning sections](https://scrumguides.org/scrum-guide.html) | The Product Owner ensures attendees can discuss the most important backlog items and how they map to the Product Goal. (Same page as S1, kept separate so lessons can cite the planning claim.) |
 | S22 | [Story Mapping PDF, release slices](https://storymaps.io/resources/story_mapping.pdf) | Release slices: the smallest set of tasks that lets target users reach their goal forms a viable release; slices can be small experiments or a walking skeleton. |
 | S23 | [GOV.UK Service Standard, point 1: understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) | Public-sector standard that makes understanding users and their needs the first point of building a service. |
+| S24 | [How to create a product requirements document, Atlassian](https://www.atlassian.com/agile/product-management/requirements) | A PRD gives "just enough" context; recommended parts include participants, status, target release, goals and business objectives, background, assumptions, user stories, design, questions, and "what we're not doing". Lists anti-patterns: whole project spec'd before engineering, iron-clad sign-off, requirements never updated, Product Owner writing requirements without the team. |
 
 ## Resource links
 

@@ -104,3 +104,35 @@ def test_dashboard_builds_and_is_self_contained():
     page = dashboard.build(BACKLOG, EVENTS)
     assert "<svg" in page and "CF-10" in page and "Synthetic" in page
     assert "<script" not in page and "http://" not in page and "https://" not in page
+
+
+def test_example_brief_passes_and_is_one_page():
+    from pogs import brief
+    text = open(f"{ROOT}/examples/clinicflow_brief.md", encoding="utf-8").read()
+    assert brief.lint_brief(text) == []
+    assert len(text.split()) <= brief.MAX_WORDS
+
+
+def test_brief_template_fails_because_placeholders_are_unfilled():
+    from pogs import brief
+    problems = brief.lint_brief(open(f"{ROOT}/templates/product_brief.md", encoding="utf-8").read())
+    assert any(p.startswith("section not filled in") for p in problems)
+
+
+def test_brief_flags_missing_section_no_number_no_evidence_no_not_now():
+    from pogs import brief
+    text = ("# B\n\n## Problem\nPatients miss visits.\n\n## Product Goal\nReduce no-shows a lot.\n\n"
+            "## Scope\nIn first release: texts.\n")
+    problems = brief.lint_brief(text)
+    assert "missing section: Risks" in problems and "missing section: Open questions" in problems
+    assert "Product Goal has no number (metric or time frame)" in problems
+    assert "Problem names no evidence (interviews, data, sources)" in problems
+    assert "Scope has no 'Not now' list" in problems
+
+
+def test_brief_length_limit_and_section_parser():
+    from pogs import brief
+    secs = brief.sections("## Risks (value, usability)\nx\n## Scope\ny\n")
+    assert list(secs) == ["Risks", "Scope"]
+    long = open(f"{ROOT}/examples/clinicflow_brief.md", encoding="utf-8").read() + " word" * 400
+    assert any("one-page limit" in p for p in brief.lint_brief(long))

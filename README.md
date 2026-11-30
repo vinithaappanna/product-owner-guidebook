@@ -29,6 +29,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 13 | [Continuous discovery and the four risks](lessons/day-13-discovery-and-risk.md) | Advanced | Opportunity tree and risk table |
 | 14 | [Sprint events and stakeholders](lessons/day-14-sprints-and-stakeholders.md) | Advanced | Review agenda and map |
 | 15 | [Capstone and a five-minute readout](lessons/day-15-capstone-and-presenting.md) | Advanced | Product pack |
+| 16 | [Write a one-page product brief](lessons/day-16-one-page-product-brief.md) | Practitioner | Brief that passes the checker |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 16 to 60 are planned).
 

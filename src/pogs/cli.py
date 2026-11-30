@@ -2,11 +2,12 @@
 
   PYTHONPATH=src python -m pogs.cli rice data/clinicflow_backlog.csv
   PYTHONPATH=src python -m pogs.cli funnel data/clinicflow_events.csv
+  PYTHONPATH=src python -m pogs.cli brief examples/clinicflow_brief.md
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
 
-from pogs import metrics, prioritize, stories
+from pogs import brief, metrics, prioritize, stories
 
 
 def main(argv: list[str]) -> int:
@@ -32,6 +33,10 @@ def main(argv: list[str]) -> int:
         rep = stories.lint_story(argv[1], argv[2:])
         print("OK" if rep.ok else "\n".join("- " + p for p in rep.problems))
         return 0 if rep.ok else 1
+    if cmd == "brief":
+        problems = brief.lint_brief(open(argv[1], encoding="utf-8").read())
+        print("OK" if not problems else "\n".join("- " + p for p in problems))
+        return 0 if not problems else 1
     print(__doc__)
     return 2
 
