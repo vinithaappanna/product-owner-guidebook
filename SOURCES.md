@@ -31,6 +31,7 @@ lesson cites an ID that is not listed here.
 | S22 | [Story Mapping PDF, release slices](https://storymaps.io/resources/story_mapping.pdf) | Release slices: the smallest set of tasks that lets target users reach their goal forms a viable release; slices can be small experiments or a walking skeleton. |
 | S23 | [GOV.UK Service Standard, point 1: understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) | Public-sector standard that makes understanding users and their needs the first point of building a service. |
 | S24 | [How to create a product requirements document, Atlassian](https://www.atlassian.com/agile/product-management/requirements) | A PRD gives "just enough" context; recommended parts include participants, status, target release, goals and business objectives, background, assumptions, user stories, design, questions, and "what we're not doing". Lists anti-patterns: whole project spec'd before engineering, iron-clad sign-off, requirements never updated, Product Owner writing requirements without the team. |
+| S25 | [SQLite aggregate functions](https://www.sqlite.org/lang_aggfunc.html) | `count(*)` returns the number of rows in a group; `count(X)` counts rows where X is not NULL; `count(DISTINCT X)` counts distinct values. Read 2026-12-01. |
 
 ## Resource links
 

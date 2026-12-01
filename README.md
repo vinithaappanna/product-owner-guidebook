@@ -30,8 +30,9 @@ common mistakes, free resources, and the sources for every framework claim.
 | 14 | [Sprint events and stakeholders](lessons/day-14-sprints-and-stakeholders.md) | Advanced | Review agenda and map |
 | 15 | [Capstone and a five-minute readout](lessons/day-15-capstone-and-presenting.md) | Advanced | Product pack |
 | 16 | [Write a one-page product brief](lessons/day-16-one-page-product-brief.md) | Practitioner | Brief that passes the checker |
+| 17 | [SQL for product questions](lessons/day-17-sql-for-product-questions.md) | Practitioner | Three questions answered in SQL |
 
-What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 16 to 60 are planned).
+What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 17 to 60 are planned).
 
 ## Also in the repo
 - [`RESOURCES.md`](RESOURCES.md): free tutorials, videos and dashboard tools, each with what it is good for.

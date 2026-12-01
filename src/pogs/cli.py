@@ -3,11 +3,12 @@
   PYTHONPATH=src python -m pogs.cli rice data/clinicflow_backlog.csv
   PYTHONPATH=src python -m pogs.cli funnel data/clinicflow_events.csv
   PYTHONPATH=src python -m pogs.cli brief examples/clinicflow_brief.md
+  PYTHONPATH=src python -m pogs.cli sql data/clinicflow_events.csv events_vs_users
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
 
-from pogs import brief, metrics, prioritize, stories
+from pogs import brief, metrics, prioritize, sqlq, stories
 
 
 def main(argv: list[str]) -> int:
@@ -28,6 +29,14 @@ def main(argv: list[str]) -> int:
             print(f"{step:22s} {n:5d}  {rate:6.1%}")
         print("7-day activation:", metrics.activation_rate(ev, "signup", "send_first_reminder", 7))
         print("weekly retention:", metrics.weekly_retention(ev, "signup", "send_reminder", 4))
+        return 0
+    if cmd == "sql":
+        con = sqlq.connect(argv[1])
+        for name in argv[2:] or sorted(sqlq.QUESTIONS):
+            cols, rows = sqlq.run(con, name)
+            print(f"-- {sqlq.QUESTIONS[name][0]}\n{sqlq.QUESTIONS[name][1]}\n{cols}")
+            for r in rows:
+                print(r)
         return 0
     if cmd == "story":
         rep = stories.lint_story(argv[1], argv[2:])

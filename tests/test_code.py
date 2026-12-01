@@ -136,3 +136,31 @@ def test_brief_length_limit_and_section_parser():
     assert list(secs) == ["Risks", "Scope"]
     long = open(f"{ROOT}/examples/clinicflow_brief.md", encoding="utf-8").read() + " word" * 400
     assert any("one-page limit" in p for p in brief.lint_brief(long))
+
+
+def test_sql_questions_match_python_metrics():
+    import os
+    from pogs import metrics, sqlq
+    path = os.path.join(ROOT, "data", "clinicflow_events.csv")
+    con = sqlq.connect(path)
+    cols, rows = sqlq.run(con, "events_vs_users")
+    assert cols == ["event", "events", "users"]
+    by = {e: (n, u) for e, n, u in rows}
+    assert by["signup"] == (400, 400)
+    ev = metrics.load_events(path)
+    assert by["send_reminder"][1] == len({u for u, e, _ in ev if e == "send_reminder"})
+    assert by["send_reminder"][0] > by["send_reminder"][1]   # count(*) counts repeats, distinct does not
+    fun = dict((s, n) for s, n, _ in metrics.funnel(ev, ["signup", "connect_calendar", "send_first_reminder"]))
+    never = sqlq.run(con, "never_reminded")[1][0][0]
+    assert never == fun["signup"] - len({u for u, e, _ in ev if e == "send_first_reminder"} & {u for u, e, _ in ev if e == "signup"})
+
+
+def test_sql_unknown_question_and_empty_log(tmp_path):
+    import pytest
+    from pogs import sqlq
+    p = tmp_path / "e.csv"
+    p.write_text("user_id,event,date\n")
+    con = sqlq.connect(str(p))
+    assert sqlq.run(con, "events_vs_users")[1] == []
+    with pytest.raises(KeyError):
+        sqlq.run(con, "nope")
