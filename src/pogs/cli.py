@@ -4,11 +4,12 @@
   PYTHONPATH=src python -m pogs.cli funnel data/clinicflow_events.csv
   PYTHONPATH=src python -m pogs.cli brief examples/clinicflow_brief.md
   PYTHONPATH=src python -m pogs.cli sql data/clinicflow_events.csv events_vs_users
+  PYTHONPATH=src python -m pogs.cli events data/clinicflow_events.csv [snake|title]
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
 
-from pogs import brief, metrics, prioritize, sqlq, stories
+from pogs import brief, events, metrics, prioritize, sqlq, stories
 
 
 def main(argv: list[str]) -> int:
@@ -38,6 +39,16 @@ def main(argv: list[str]) -> int:
             for r in rows:
                 print(r)
         return 0
+    if cmd == "events":
+        conv = argv[2] if len(argv) > 2 else "snake"
+        problems = events.lint_plan(events.CLINICFLOW_PLAN, conv)
+        aud = events.audit_log(argv[1], events.CLINICFLOW_PLAN)
+        print(f"convention: {conv}; plan problems: {len(problems)}")
+        for p in problems:
+            print("-", p)
+        print("in log but not in plan:", aud["unplanned"] or "none")
+        print("in plan but never seen:", aud["unseen"] or "none")
+        return 0 if not problems else 1
     if cmd == "story":
         rep = stories.lint_story(argv[1], argv[2:])
         print("OK" if rep.ok else "\n".join("- " + p for p in rep.problems))

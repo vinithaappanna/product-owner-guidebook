@@ -32,6 +32,7 @@ lesson cites an ID that is not listed here.
 | S23 | [GOV.UK Service Standard, point 1: understand users and their needs](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) | Public-sector standard that makes understanding users and their needs the first point of building a service. |
 | S24 | [How to create a product requirements document, Atlassian](https://www.atlassian.com/agile/product-management/requirements) | A PRD gives "just enough" context; recommended parts include participants, status, target release, goals and business objectives, background, assumptions, user stories, design, questions, and "what we're not doing". Lists anti-patterns: whole project spec'd before engineering, iron-clad sign-off, requirements never updated, Product Owner writing requirements without the team. |
 | S25 | [SQLite aggregate functions](https://www.sqlite.org/lang_aggfunc.html) | `count(*)` returns the number of rows in a group; `count(X)` counts rows where X is not NULL; `count(DISTINCT X)` counts distinct values. Read 2026-12-01. |
+| S26 | [Segment: Data Collection Best Practices (tracking plan)](https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices) | Document business objectives first; start with fewer events tied to them; pick a casing convention and enforce it (Segment recommends Title Case for event names and snake_case for property names); Segment uses an Object + Action event name structure. Read 2026-12-02. |
 
 ## Resource links
 

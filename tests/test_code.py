@@ -164,3 +164,23 @@ def test_sql_unknown_question_and_empty_log(tmp_path):
     assert sqlq.run(con, "events_vs_users")[1] == []
     with pytest.raises(KeyError):
         sqlq.run(con, "nope")
+
+
+def test_event_lint_conventions_and_duplicates():
+    from pogs import events
+    assert events.lint_plan([{"event": "Appointment Booked", "properties": ["clinic_id"]}], "title") == []
+    bad = events.lint_plan([{"event": "appointmentBooked", "properties": ["ClinicId"]}], "title")
+    assert len(bad) == 2
+    assert events.lint_plan([{"event": "send_reminder"}], "snake") == []
+    assert events.lint_plan([{"event": "Send Reminder"}], "snake")  # wrong convention is flagged
+    dup = events.lint_plan([{"event": "send_reminder"}, {"event": "send-reminder"}, {"event": "send_reminder"}], "snake")
+    assert any("near-duplicate" in p for p in dup) and any("is a duplicate" in p for p in dup)
+    with pytest.raises(ValueError):
+        events.lint_plan([], "camel")
+
+
+def test_event_audit_finds_planned_event_that_never_fires():
+    from pogs import events
+    aud = events.audit_log(EVENTS, events.CLINICFLOW_PLAN)
+    assert aud["unplanned"] == [] and aud["unseen"] == ["cancel_appointment"]
+    assert aud["counts"]["signup"] == 400

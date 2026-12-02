@@ -31,8 +31,9 @@ common mistakes, free resources, and the sources for every framework claim.
 | 15 | [Capstone and a five-minute readout](lessons/day-15-capstone-and-presenting.md) | Advanced | Product pack |
 | 16 | [Write a one-page product brief](lessons/day-16-one-page-product-brief.md) | Practitioner | Brief that passes the checker |
 | 17 | [SQL for product questions](lessons/day-17-sql-for-product-questions.md) | Practitioner | Three questions answered in SQL |
+| 18 | [Instrumentation and event naming](lessons/day-18-instrumentation-and-event-naming.md) | Practitioner | A tracking plan with a checkable naming rule |
 
-What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 17 to 60 are planned).
+What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 19 to 60 are planned).
 
 ## Also in the repo
 - [`RESOURCES.md`](RESOURCES.md): free tutorials, videos and dashboard tools, each with what it is good for.
