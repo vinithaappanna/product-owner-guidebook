@@ -184,3 +184,27 @@ def test_event_audit_finds_planned_event_that_never_fires():
     aud = events.audit_log(EVENTS, events.CLINICFLOW_PLAN)
     assert aud["unplanned"] == [] and aud["unseen"] == ["cancel_appointment"]
     assert aud["counts"]["signup"] == 400
+
+
+def test_two_proportion_z_matches_hand_calculation_and_validates():
+    from pogs import abtest
+    r = abtest.two_proportion_z(120, 400, 150, 400)
+    # pooled 0.3375, se = sqrt(0.3375 * 0.6625 * 2/400) = 0.033437, z = 0.075 / se
+    assert r["z"] == pytest.approx(2.243, abs=0.001) and r["p_value"] == pytest.approx(0.0249, abs=0.0005)
+    assert abtest.two_proportion_z(50, 100, 50, 100)["p_value"] == 1.0
+    assert abtest.two_proportion_z(0, 100, 0, 100)["p_value"] == 1.0          # no conversions: no evidence
+    for bad in ((1, 0, 1, 10), (11, 10, 1, 10), (-1, 10, 1, 10)):
+        with pytest.raises(ValueError):
+            abtest.two_proportion_z(*bad)
+
+
+def test_peeking_inflates_false_positives_but_one_look_does_not():
+    from pogs import abtest
+    many = abtest.peeking_false_positive_rate(looks=10)
+    assert many["false_positive_fixed_sample"] < 0.09                         # near the nominal 5%
+    assert many["false_positive_stop_at_first_significant"] > many["false_positive_fixed_sample"] + 0.08
+    one = abtest.peeking_false_positive_rate(looks=1)
+    assert one["false_positive_fixed_sample"] == one["false_positive_stop_at_first_significant"]
+    assert abtest.peeking_false_positive_rate(looks=10) == many               # seeded: deterministic
+    with pytest.raises(ValueError):
+        abtest.peeking_false_positive_rate(n_per_arm=5, looks=10)

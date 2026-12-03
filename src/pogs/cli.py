@@ -5,11 +5,13 @@
   PYTHONPATH=src python -m pogs.cli brief examples/clinicflow_brief.md
   PYTHONPATH=src python -m pogs.cli sql data/clinicflow_events.csv events_vs_users
   PYTHONPATH=src python -m pogs.cli events data/clinicflow_events.csv [snake|title]
+  PYTHONPATH=src python -m pogs.cli abtest 120 400 150 400      # conversions_a n_a conversions_b n_b
+  PYTHONPATH=src python -m pogs.cli peeking [looks]
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
 
-from pogs import brief, events, metrics, prioritize, sqlq, stories
+from pogs import abtest, brief, events, metrics, prioritize, sqlq, stories
 
 
 def main(argv: list[str]) -> int:
@@ -49,6 +51,14 @@ def main(argv: list[str]) -> int:
         print("in log but not in plan:", aud["unplanned"] or "none")
         print("in plan but never seen:", aud["unseen"] or "none")
         return 0 if not problems else 1
+    if cmd == "abtest":
+        ca, na, cb, nb = map(int, argv[1:5])
+        print(abtest.two_proportion_z(ca, na, cb, nb))
+        return 0
+    if cmd == "peeking":
+        looks = int(argv[1]) if len(argv) > 1 else 10
+        print(abtest.peeking_false_positive_rate(looks=looks))
+        return 0
     if cmd == "story":
         rep = stories.lint_story(argv[1], argv[2:])
         print("OK" if rep.ok else "\n".join("- " + p for p in rep.problems))
