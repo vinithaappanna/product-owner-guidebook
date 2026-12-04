@@ -8,6 +8,7 @@ replacement for a proper experimentation platform.
 """
 import math
 import random
+from statistics import NormalDist
 
 
 def two_proportion_z(conv_a: int, n_a: int, conv_b: int, n_b: int) -> dict:
@@ -56,3 +57,40 @@ def peeking_false_positive_rate(n_per_arm: int = 1000, looks: int = 10, base_rat
     return {"sims": sims, "looks": looks, "alpha": alpha,
             "false_positive_fixed_sample": round(final_hits / sims, 3),
             "false_positive_stop_at_first_significant": round(any_hits / sims, 3)}
+
+
+def sample_size_per_arm(base_rate: float, target_rate: float, alpha: float = 0.05, power: float = 0.8) -> int:
+    """Users needed in EACH arm to detect a move from base_rate to target_rate with a two-sided
+    two-proportion z-test (normal approximation). The inputs are the ones a sample size
+    calculator asks for [S28]: baseline rate, minimum detectable effect (here the target
+    rate), power and significance level. Other calculators use slightly different formulas, so
+    expect answers within a few percent of each other, not identical. Rounded up.
+    Raises ValueError for rates outside 0..1 (exclusive), equal rates, or alpha/power outside 0..1."""
+    for r in (base_rate, target_rate):
+        if not 0 < r < 1:
+            raise ValueError("rates must be strictly between 0 and 1")
+    if base_rate == target_rate:
+        raise ValueError("base and target rates are equal: there is no effect to detect")
+    if not (0 < alpha < 1 and 0 < power < 1):
+        raise ValueError("alpha and power must be strictly between 0 and 1")
+    z = NormalDist().inv_cdf
+    pbar = (base_rate + target_rate) / 2
+    spread = z(1 - alpha / 2) * math.sqrt(2 * pbar * (1 - pbar)) + z(power) * math.sqrt(
+        base_rate * (1 - base_rate) + target_rate * (1 - target_rate))
+    return math.ceil(spread ** 2 / (target_rate - base_rate) ** 2)
+
+
+def simulated_power(base_rate: float, target_rate: float, n_per_arm: int, alpha: float = 0.05,
+                    sims: int = 1000, seed: int = 21) -> float:
+    """Share of simulated tests, with a REAL difference of target_rate - base_rate, that reach
+    p < alpha at one final look with n_per_arm users per arm. Seeded, deterministic. Used to
+    check a sample size: at the planned n this should land near the power you asked for."""
+    if n_per_arm < 1 or sims < 1:
+        raise ValueError("need at least one user per arm and one simulation")
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(sims):
+        ca = sum(rng.random() < base_rate for _ in range(n_per_arm))
+        cb = sum(rng.random() < target_rate for _ in range(n_per_arm))
+        hits += two_proportion_z(ca, n_per_arm, cb, n_per_arm)["p_value"] < alpha
+    return round(hits / sims, 3)

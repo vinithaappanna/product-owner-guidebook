@@ -7,6 +7,8 @@
   PYTHONPATH=src python -m pogs.cli events data/clinicflow_events.csv [snake|title]
   PYTHONPATH=src python -m pogs.cli abtest 120 400 150 400      # conversions_a n_a conversions_b n_b
   PYTHONPATH=src python -m pogs.cli peeking [looks]
+  PYTHONPATH=src python -m pogs.cli samplesize 0.30 0.375 [alpha] [power]   # users needed per arm
+  PYTHONPATH=src python -m pogs.cli power 0.30 0.375 400      # simulated power at n per arm
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
@@ -54,6 +56,16 @@ def main(argv: list[str]) -> int:
     if cmd == "abtest":
         ca, na, cb, nb = map(int, argv[1:5])
         print(abtest.two_proportion_z(ca, na, cb, nb))
+        return 0
+    if cmd == "samplesize":
+        base, target = float(argv[1]), float(argv[2])
+        alpha = float(argv[3]) if len(argv) > 3 else 0.05
+        power = float(argv[4]) if len(argv) > 4 else 0.8
+        print({"per_arm": abtest.sample_size_per_arm(base, target, alpha, power), "alpha": alpha, "power": power})
+        return 0
+    if cmd == "power":
+        base, target, n = float(argv[1]), float(argv[2]), int(argv[3])
+        print({"n_per_arm": n, "simulated_power": abtest.simulated_power(base, target, n)})
         return 0
     if cmd == "peeking":
         looks = int(argv[1]) if len(argv) > 1 else 10

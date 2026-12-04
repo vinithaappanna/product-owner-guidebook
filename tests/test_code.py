@@ -208,3 +208,44 @@ def test_peeking_inflates_false_positives_but_one_look_does_not():
     assert abtest.peeking_false_positive_rate(looks=10) == many               # seeded: deterministic
     with pytest.raises(ValueError):
         abtest.peeking_false_positive_rate(n_per_arm=5, looks=10)
+
+
+def test_sample_size_hand_checked_and_monotonic():
+    from pogs import abtest
+    # hand calculation: 0.30 -> 0.375, alpha 0.05, power 0.8: (1.96*sqrt(2*.3375*.6625)+0.8416*sqrt(.21+.2344))^2/.075^2 = 622.8 -> 623
+    assert abtest.sample_size_per_arm(0.30, 0.375) == 623
+    assert abtest.sample_size_per_arm(0.10, 0.12) == 3841
+    assert abtest.sample_size_per_arm(0.10, 0.11) > abtest.sample_size_per_arm(0.10, 0.12)          # smaller effect, more users
+    assert abtest.sample_size_per_arm(0.10, 0.12, power=0.9) > abtest.sample_size_per_arm(0.10, 0.12)
+    assert abtest.sample_size_per_arm(0.10, 0.12, alpha=0.01) > abtest.sample_size_per_arm(0.10, 0.12)
+
+
+def test_sample_size_validation():
+    import pytest
+    from pogs import abtest
+    for bad in ((0.1, 0.1), (0, 0.1), (0.1, 1), (-0.1, 0.2)):
+        with pytest.raises(ValueError):
+            abtest.sample_size_per_arm(*bad)
+    for kw in ({"alpha": 0}, {"alpha": 1}, {"power": 0}, {"power": 1.2}):
+        with pytest.raises(ValueError):
+            abtest.sample_size_per_arm(0.1, 0.12, **kw)
+
+
+def test_simulated_power_matches_the_plan_and_drops_when_underpowered():
+    from pogs import abtest
+    n = abtest.sample_size_per_arm(0.30, 0.375)
+    full = abtest.simulated_power(0.30, 0.375, n)
+    assert 0.74 <= full <= 0.86                                   # planned 80%, Monte Carlo noise about 1.3 points
+    half = abtest.simulated_power(0.30, 0.375, n // 3)
+    assert half < 0.5 < full                                      # a third of the sample misses most real effects
+    assert abtest.simulated_power(0.30, 0.375, n) == full         # seeded
+    # no real difference: "power" is just the false positive rate, near alpha
+    assert abtest.simulated_power(0.30, 0.30, n) < 0.09
+
+
+def test_cli_samplesize_and_power(capsys):
+    from pogs import cli
+    assert cli.main(["samplesize", "0.30", "0.375"]) == 0
+    assert "'per_arm': 623" in capsys.readouterr().out
+    assert cli.main(["power", "0.30", "0.375", "623"]) == 0
+    assert "simulated_power" in capsys.readouterr().out

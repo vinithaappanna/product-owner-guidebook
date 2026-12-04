@@ -33,6 +33,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 17 | [SQL for product questions](lessons/day-17-sql-for-product-questions.md) | Practitioner | Three questions answered in SQL |
 | 18 | [Instrumentation and event naming](lessons/day-18-instrumentation-and-event-naming.md) | Practitioner | A tracking plan with a checkable naming rule |
 | 19 | [A/B test basics and common errors](lessons/day-19-ab-test-basics-and-common-errors.md) | Practitioner | A test plan with a fixed sample size and decision rule |
+| 20 | [Experiment design and sample size](lessons/day-20-experiment-design-and-sample-size.md) | Practitioner | A test design with baseline, smallest change worth acting on and users per arm |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
