@@ -249,3 +249,23 @@ def test_cli_samplesize_and_power(capsys):
     assert "'per_arm': 623" in capsys.readouterr().out
     assert cli.main(["power", "0.30", "0.375", "623"]) == 0
     assert "simulated_power" in capsys.readouterr().out
+
+
+def test_post_retry_duplicates_and_put_retry_does_not():
+    from pogs import api
+    assert api.simulate_retry("post", 2) == {"method": "post", "requests": 3, "records": 3}
+    assert api.simulate_retry("put", 2) == {"method": "put", "requests": 3, "records": 1}
+    assert api.simulate_retry("post", 0)["records"] == 1
+    s = api.ReminderStore()
+    assert s.put("x", {"a": 1}) == (201, "x") and s.put("x", {"a": 2}) == (200, "x") and s.rows["x"] == {"a": 2}
+
+
+def test_simulate_retry_rejects_bad_input_and_cli_reports_it(capsys):
+    import pytest
+    from pogs import api, cli
+    with pytest.raises(ValueError):
+        api.simulate_retry("patch")
+    with pytest.raises(ValueError):
+        api.simulate_retry("post", -1)
+    assert cli.main(["retry", "post", "3"]) == 0 and "'records': 4" in capsys.readouterr().out
+    assert cli.main(["retry", "delete"]) == 2

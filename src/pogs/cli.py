@@ -9,11 +9,12 @@
   PYTHONPATH=src python -m pogs.cli peeking [looks]
   PYTHONPATH=src python -m pogs.cli samplesize 0.30 0.375 [alpha] [power]   # users needed per arm
   PYTHONPATH=src python -m pogs.cli power 0.30 0.375 400      # simulated power at n per arm
+  PYTHONPATH=src python -m pogs.cli retry post|put [retries]   # duplicate records after client retries
   PYTHONPATH=src python -m pogs.cli story "As a ..., I want ..., so that ..." "Given a, when b, then c"
 """
 import sys
 
-from pogs import abtest, brief, events, metrics, prioritize, sqlq, stories
+from pogs import abtest, api, brief, events, metrics, prioritize, sqlq, stories
 
 
 def main(argv: list[str]) -> int:
@@ -66,6 +67,14 @@ def main(argv: list[str]) -> int:
     if cmd == "power":
         base, target, n = float(argv[1]), float(argv[2]), int(argv[3])
         print({"n_per_arm": n, "simulated_power": abtest.simulated_power(base, target, n)})
+        return 0
+    if cmd == "retry":
+        try:
+            retries = int(argv[2]) if len(argv) > 2 else 1
+            print(api.simulate_retry(argv[1], retries))
+        except ValueError as e:
+            print(e)
+            return 2
         return 0
     if cmd == "peeking":
         looks = int(argv[1]) if len(argv) > 1 else 10
