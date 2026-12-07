@@ -36,6 +36,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 20 | [Experiment design and sample size](lessons/day-20-experiment-design-and-sample-size.md) | Practitioner | A test design with baseline, smallest change worth acting on and users per arm |
 | 21 | [Technical fluency: APIs and data models](lessons/day-21-technical-fluency-apis-and-data-models.md) | Practitioner | A one-page API and data model sketch for one ClinicFlow feature, with questions for engineering |
 | 22 | [Working with engineering: estimates and trade-offs](lessons/day-22-working-with-engineering-estimates-and-tradeoffs.md) | Practitioner | A trade-off conversation plan for one ClinicFlow item |
+| 23 | [Roadmaps: now, next, later](lessons/day-23-roadmaps-now-next-later.md) | Practitioner | A now, next, later roadmap for ClinicFlow with items written as problems |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
