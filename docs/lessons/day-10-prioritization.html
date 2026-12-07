@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 10: Prioritization with RICE, MoSCoW and Kano</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 10: Prioritization with RICE, MoSCoW and Kano</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 90 min  <strong>Output:</strong> a ranked backlog with written reasoning and a list of what you will test first</p>
+<h2>Learn</h2>
+<p>Prioritization should happen regularly, for example weekly for the sprint backlog or quarterly for the roadmap, and rest on performance analysis, user research and stakeholder input [S12].</p>
+<p><strong>RICE</strong> scores ideas as (Reach x Impact x Confidence) / Effort [S10]. In Intercom's version, reach is people or events per time period, taken from real measurements where possible. Impact uses a scale of 3, 2, 1, 0.5, 0.25. Confidence is 100%, 80% or 50%. Effort is in person-months, in whole numbers, with 0.5 as the minimum [S10]. Confidence is the honest brake: it discounts ideas you only believe in.</p>
+<p><strong>MoSCoW</strong> sorts items into Must have, Should have, Could have and Won't have, and helps a team build consensus [S12]. It answers "what is in this release," where RICE answers "what first."</p>
+<p><strong>Kano</strong> classifies requirements by how they affect satisfaction: must-be (absence hurts, presence is expected), one-dimensional (more is better) and attractive (delights when present, not missed when absent) [S13]. Use it to explain why fixing basics beats adding delight.</p>
+<p>Scores start a conversation. They do not make the decision. Check the top three: if one has low confidence, run a cheap test before you build.</p>
+<h2>Example (ClinicFlow)</h2>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli rice data/clinicflow_backlog.csv</code>
+CF-10 (consent and opt-out handling for texts) ranks first because reach and impact are high and effort is low. In Kano terms it is must-be: nobody praises it, everyone is hurt without it. The tool also warns when a top-3 item rests on low confidence. It stays quiet on this sample (CF-03 ranks sixth), so try changing CF-03 reach to 10000 and see the warning.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Run the command above. Argue with at least two ranks. Change an input only if you can name the evidence.</li>
+<li>Make your own <code>templates/backlog.csv</code> for your product, with a source note for each reach number.</li>
+<li>Tag each item Must/Should/Could/Won't and Kano type. Where do RICE and Kano disagree?</li>
+<li>Write the three-sentence rationale you would give a stakeholder whose item ranked low.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Where did your reach numbers come from?</li>
+<li>Which item would you build even though RICE ranks it low? Why is that okay or not okay?</li>
+<li>What would change the top rank?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Gaming the inputs to get the answer you want. Mixing reach periods. Using RICE across unlike work (security, compliance) without a separate track. Everything is a Must.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers">Intercom's RICE article</a>. <a href="https://www.gov.uk/service-manual/agile-delivery/deciding-on-priorities">GOV.UK: deciding on priorities</a>.</p>
+<h2>Sources</h2>
+<p>[S10] [S12] [S13]</p>

@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 6: Write user stories that pass INVEST</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 6: Write user stories that pass INVEST</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 75 min  <strong>Output:</strong> five stories that pass the linter in <code>src/pogs/stories.py</code></p>
+<h2>Learn</h2>
+<p>A common story format is "As a [user], I want [goal] so that [reason]," with acceptance criteria that make the story testable [S11]. Bill Wake's INVEST checklist says good stories are Independent, Negotiable, Valuable, Estimable, Small and Testable [S6]. Stories in XP are a card, a conversation and confirmation, so the text is a reminder to talk, not a contract [S6].</p>
+<p>How to use that:
+- <strong>Role:</strong> name a real persona ("front-desk coordinator"), not "user."
+- <strong>Want:</strong> state the need, not the screen. "Confirm by replying to the text" leaves design open; "add a dropdown" closes it.
+- <strong>So that:</strong> the value. If you cannot write it, question the story.
+- <strong>Small:</strong> if it will not fit in a Sprint with margin, split it by user step or rule, not by technical layer.</p>
+<p>The repo's linter checks form only (template, generic roles, vague words, solution words, missing or too many criteria). It cannot judge value. Its vague-word list and the 7-criteria limit are this guide's heuristics, not published rules.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Weak: "As a user, I want an easy dropdown to confirm, so that it is better."</p>
+<p>Better: "As a front-desk coordinator, I want patients to confirm by replying to a text, so that I spend less time on confirmation calls."</p>
+<p>Run it:
+<code>bash
+PYTHONPATH=src python -m pogs.cli story \
+ "As a front-desk coordinator, I want patients to confirm by replying to a text, so that I spend less time on confirmation calls." \
+ "Given a reminder was sent, when the patient replies YES, then the visit shows confirmed."</code></p>
+<h2>Exercise</h2>
+<ol>
+<li>Write five stories for your Day 5 goal. Use <code>templates/user_story.md</code>.</li>
+<li>Run each through the CLI and fix every problem it lists.</li>
+<li>Pick the one you think is the weakest even though it passed. Say what the linter missed.</li>
+<li>Split one large story into three smaller ones that each deliver value alone.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Which INVEST letter did you violate most? Why?</li>
+<li>Is each story testable without asking you?</li>
+<li>Would a Developer be able to propose a better design than the one you hinted at?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>"Technical stories" with no user value. Writing stories as a spec and skipping the conversation. Adding every edge case into one story.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.atlassian.com/agile/project-management/user-stories">Atlassian user stories</a>. <a href="https://www.youtube.com/watch?v=LPcLNpRr2AQ">Effective User Stories (video)</a>. Bill Wake's <a href="https://xp123.com/invest-in-good-stories-and-smart-tasks/">INVEST article</a>.</p>
+<h2>Sources</h2>
+<p>[S6] [S11]</p>

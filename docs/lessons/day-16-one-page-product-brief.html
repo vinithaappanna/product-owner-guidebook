@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 16: Write a one-page product brief</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 16: Write a one-page product brief</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 75 min  <strong>Output:</strong> a one-page brief that passes <code>pogs.cli brief</code></p>
+<h2>Learn</h2>
+<p>A brief is the page the team returns to when someone asks "why are we building this?" Atlassian's guide to product requirements documents says a good page gives "just enough" context, lists the assumptions the team is making, and says plainly what the team is not doing [S24]. It also lists anti-patterns worth avoiding: specifying the whole project before engineering starts, requiring iron-clad sign-off, never updating the page, and the Product Owner writing requirements without the team [S24]. Keep the page alive and short, and write it with the Developers and designer, not for them.</p>
+<p>How to use that:
+- <strong>Problem with evidence:</strong> who has it, how often, what it costs them, and where you learned that (interviews from Day 3, data, sources).
+- <strong>One Product Goal with a number:</strong> reuse the Day 5 goal. A goal with no metric or time frame cannot be checked later [S5].
+- <strong>Not now:</strong> name what you are leaving out and why. This is the cheapest way to prevent scope creep [S24].
+- <strong>Risks:</strong> one row per risk type from Day 13 [S19], each with how you will find out.
+- <strong>Open questions:</strong> a table of things to decide or research [S24].</p>
+<p>The repo's checker (<code>src/pogs/brief.py</code>) tests form only: sections present and filled, a digit in the Product Goal, the word "evidence" in the Problem, a "Not now" list, and about one page of text. The 450-word limit and the digit rule are this guide's heuristics, not published rules. It cannot tell whether your evidence is good.</p>
+<h2>Example (ClinicFlow)</h2>
+<p><code>examples/clinicflow_brief.md</code> is a complete brief for a reply-to-confirm feature. All numbers in it are fictional. Run the checker on it and on the empty template:</p>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli brief examples/clinicflow_brief.md
+PYTHONPATH=src python -m pogs.cli brief templates/product_brief.md</code></p>
+<p>The first prints OK. The second lists every unfilled section.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Copy <code>templates/product_brief.md</code> and fill it for your Day 5 Product Goal. Use real evidence from your Day 3 interviews, or say plainly that you have none yet.</li>
+<li>Run the checker and fix every problem it lists.</li>
+<li>Ask one person to read it for two minutes and tell you what they think you are building. Where they were wrong, rewrite the sentence.</li>
+<li>Add two assumptions you are making and the cheapest way to test each. Put them under Open questions.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Could a Developer decide what to leave out using only the Scope section?</li>
+<li>Which sentence in your brief would change if your interviews said the opposite?</li>
+<li>Does your Product Goal still make sense if you remove the feature name?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Writing a long spec and calling it a brief. Listing features as the goal. Leaving "Not now" empty because everything feels important. Treating the brief as signed off forever instead of updating it as you learn.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.atlassian.com/agile/product-management/requirements">Atlassian: How to create a product requirements document</a>. Re-read your Day 13 risk table and check that every high risk appears in the brief.</p>
+<h2>Sources</h2>
+<p>[S5] [S19] [S24]</p>

@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 7: Acceptance criteria and the Definition of Done</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 7: Acceptance criteria and the Definition of Done</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> acceptance criteria for three stories and a team Definition of Done</p>
+<h2>Learn</h2>
+<p>These two ideas are often confused:
+- <strong>Acceptance criteria</strong> are specific to one story: the conditions that must hold for this story to be accepted [S11].
+- The <strong>Definition of Done (DoD)</strong> applies to every backlog item: the quality bar for work to count as done. When a backlog item meets the DoD, the team has created an Increment. A version that stops meeting the DoD is not the Increment [S7].</p>
+<p>Given/When/Then is a convenient way to write criteria: Given a context, when an action happens, then an observable result follows. (The format is a widely used convention. The linter in this repo enforces it for practice.)</p>
+<p>Write criteria for behavior you can observe, including at least one failure or edge case. For regulated products, add criteria for privacy and audit needs, then confirm with your compliance team, because the actual rules depend on your jurisdiction.</p>
+<p>A sample DoD for a software team (adapt it, the team owns it): code reviewed, automated tests pass, deployed to a test environment, accessibility check done, analytics events added, docs updated, no known critical defects.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Story: patients confirm by replying to a text.
+- Given a reminder was sent, when the patient replies YES, then the visit shows confirmed.
+- Given a reminder was sent, when the patient replies NO, then the slot is flagged for the waitlist.
+- Given the patient replies STOP, when the next reminder is due, then no message is sent.</p>
+<p>DoD item shared by every story: "events for the new behavior appear in the analytics log."</p>
+<h2>Exercise</h2>
+<ol>
+<li>Write 3 to 5 criteria for each of three Day 6 stories. Include one negative case each.</li>
+<li>Draft a Definition of Done with 6 to 8 items for your imagined team. Mark which are automated.</li>
+<li>Take one criterion and say whether it belongs to the story or the DoD, and why.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Could QA test each criterion without asking you?</li>
+<li>Which criteria hide a design decision?</li>
+<li>What happens to an item that meets its criteria but fails the DoD?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Criteria like "works well." DoD so long nobody follows it. Using the DoD to hold per-story requirements.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.youtube.com/watch?v=Hq9O7mnUNM4">Definition of Done vs Acceptance Criteria (video)</a>. <a href="https://www.scrum.org/resources/introduction-increment">Scrum.org: Increment</a>.</p>
+<h2>Sources</h2>
+<p>[S7] [S11]</p>

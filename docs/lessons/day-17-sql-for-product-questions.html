@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 17: SQL for product questions</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 17: SQL for product questions</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 75 min  <strong>Output:</strong> three product questions answered with SQL you can explain line by line</p>
+<h2>Learn</h2>
+<p>You do not need to be an analyst to ask data questions well. You need to know what a query counts. SQLite's documentation defines the pieces this lesson uses: <code>count(*)</code> returns the number of rows in a group, <code>count(X)</code> counts rows where X is not NULL, and <code>count(DISTINCT X)</code> counts different values of X rather than all rows [S25]. Mixing these up is the most common way a product number ends up wrong.</p>
+<p>How to use that:
+- <strong>Write the question first, in words.</strong> "How many patients signed up each week?" Then pick the table, the filter, and what to count.
+- <strong>Decide the unit.</strong> Events, users and accounts are different units. "Reminders sent" is a count of events. "Users who received a reminder" is a count of distinct users. Say which one you mean.
+- <strong>Group to answer "per".</strong> "Per week" or "per event" means <code>GROUP BY</code>. Everything in the output is either a grouped column or an aggregate [S25].
+- <strong>Check the answer a second way.</strong> Compare a SQL result with a number you can get another route, such as the funnel from Day 11. If they differ, one of them counts something different.</p>
+<p>The sample queries in <code>src/pogs/sqlq.py</code> use Python's built-in <code>sqlite3</code> on the synthetic ClinicFlow event log. The three questions are this guide's teaching examples, not a standard set. Your real warehouse may use a different SQL dialect, so read its docs before copying a query.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Run all three questions:</p>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli sql data/clinicflow_events.csv</code></p>
+<p>Look at <code>send_reminder</code>. It has 278 events but only 176 distinct users, because some users got more than one reminder. If you reported "278 patients were reminded" you would be wrong by about a third. Look at <code>never_reminded</code>: 183 of 400 signups never sent a first reminder, which is the same number you get from the Day 11 funnel (400 minus 217). The data is fictional.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Run the command above. For each query, write one sentence that says what the unit is (event, user or week).</li>
+<li>Change <code>events_vs_users</code> so it only counts events in October 2026. Run it and say what changed.</li>
+<li>Write a fourth query in <code>QUESTIONS</code> that answers a question from your own Day 5 goal. Add a test that checks it against a number you computed in Python.</li>
+<li>Find one number you have reported before. Say whether it was a count of events or of distinct users.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>What is the difference between <code>count(*)</code> and <code>count(DISTINCT user_id)</code>?</li>
+<li>If a query joins two tables and the count doubles, what is the likely cause?</li>
+<li>Which number in your last readout would change if you swapped events for users?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Counting events and calling them users. Forgetting that a filter changes the question. Trusting a query because it ran without errors. Not saying the date range next to the number.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.sqlite.org/lang_aggfunc.html">SQLite aggregate functions</a>. Ask an analyst on your team to review one query you wrote.</p>
+<h2>Sources</h2>
+<p>[S25]</p>

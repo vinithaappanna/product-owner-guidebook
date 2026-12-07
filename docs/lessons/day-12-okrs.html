@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 12: OKRs that measure outcomes</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 12: OKRs that measure outcomes</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> one objective with three graded key results</p>
+<h2>Learn</h2>
+<p>Google's re:Work guide describes Objectives as ambitious, possibly uncomfortable, and Key Results as measurable and easy to grade with a number from 0 to 1.0. It describes 60 to 70 percent as the sweet spot, and says low grades should be treated as data for refining the next OKRs [S15].</p>
+<p>Practical rules:
+- Write key results as outcomes with a baseline and a target. "Launch SMS reminders" is an activity. "Cut no-show rate from 18% to 12%" is a result.
+- Use 2 to 5 key results. (The range is this guide's heuristic.)
+- Keep a separate commitment track for must-do work (security fixes, compliance deadlines) so it does not get graded as stretch.
+- Grade honestly and write what you learned.</p>
+<p>The repo includes a checker: <code>okr.lint_okr</code> flags key results that start with an activity word (launch, ship, build and so on) or have no change in target, and <code>okr.grade</code> computes progress from baseline to target, including for goals that go down.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Objective: "Make every booked slot count." KRs: no-show rate 18% to 12%; confirmed-by-text share 40% to 70%; opt-out rate stays under 2%. If no-show reaches 14%, the grade is (18-14)/(18-12) = 0.67.</p>
+<p><code>python
+from pogs import okr
+kr = okr.KeyResult("No-show rate", baseline=18, target=12, current=14)
+print(okr.grade(kr))   # 0.67</code></p>
+<h2>Exercise</h2>
+<ol>
+<li>Fill <code>templates/okr.md</code> for a quarter of your capstone. Make every key result numeric.</li>
+<li>Run <code>okr.lint_okr</code> on it from a Python shell and fix the findings.</li>
+<li>Invent plausible quarter-end values, grade them, and write the learning note you would share.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Which KR could you hit without helping a user?</li>
+<li>Where do your OKRs and the Product Goal overlap or conflict?</li>
+<li>How would you handle a KR that hit 1.0 in week three?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Listing projects as KRs. Dozens of OKRs. Using OKRs for performance reviews so people sandbag. Never grading.</p>
+<h2>Go deeper</h2>
+<p><a href="https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs">Google re:Work: set goals with OKRs</a>.</p>
+<h2>Sources</h2>
+<p>[S15]</p>

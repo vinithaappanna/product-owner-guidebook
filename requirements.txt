@@ -1,1 +1,2 @@
 pytest
+markdown==3.10.3

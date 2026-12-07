@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 20: Experiment design and sample size</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 20: Experiment design and sample size</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 75 min  <strong>Output:</strong> a test design with a baseline, the smallest change worth acting on, and the users needed per arm</p>
+<h2>Learn</h2>
+<p>Day 19 said to fix the sample size before launch. This lesson is how to pick it. A sample size calculator asks for four inputs: the baseline conversion rate, the minimum detectable effect, the statistical power and the significance level, and returns a sample size per variation [S28]. In the calculator's wording, power is the percent of the time the minimum effect will be detected, assuming it exists, and the significance level alpha is the percent of the time a difference will be detected, assuming one does not exist [S28].</p>
+<p>What that means for a product owner:
+- <strong>The baseline is something you measure, not guess.</strong> Pull it from your own data (Day 17 and Day 18 show how). A wrong baseline gives a wrong sample size.
+- <strong>The minimum detectable effect is a business decision.</strong> It is the smallest change you would act on. An author heuristic: ask "if the result were exactly this big, would we ship it?" If the answer is no, the number is too small.
+- <strong>Small effects cost many users.</strong> Halving the effect you care about roughly quadruples the users needed (try 0.10 to 0.12 and then 0.10 to 0.11). Run <code>samplesize</code> below to see it.
+- <strong>Power and alpha are choices the team makes.</strong> The examples here use 80% power and 5% alpha; your team may use others. Changing them changes the sample size, so agree on them before the test.
+- <strong>If you cannot reach the sample size, say so.</strong> Either accept a larger minimum effect, wait longer, or do not run the test. A test too small to detect the change you care about mostly returns "not significant".</p>
+<p>The functions in <code>src/pogs/abtest.py</code> use a normal approximation and a seeded simulation, for learning. Other calculators use slightly different formulas, so expect answers close to each other, not identical. A real team should use its experimentation platform and ask an analyst to review the design. The numbers below are fictional.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Say 30% of patients confirm a reminder today and you would act on a rise to 37.5%:</p>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli samplesize 0.30 0.375
+PYTHONPATH=src python -m pogs.cli power 0.30 0.375 623
+PYTHONPATH=src python -m pogs.cli power 0.30 0.375 208
+PYTHONPATH=src python -m pogs.cli power 0.30 0.30 623</code></p>
+<p>The first gives 623 patients per arm. The second simulates 1,000 tests where B really is 7.5 points better, run with 623 per arm: about 80% reach p below 0.05, which is the power we asked for. The third uses a third of the sample: only about a third reach significance, so most real improvements would be missed and reported as "no difference". The fourth simulates no real difference: about 5% still come out significant, which is the alpha we chose. Simulation results vary by a point or two.</p>
+<p>Now suppose the smallest change you would act on is 2 points, from 30% to 32%. Run <code>samplesize 0.30 0.32</code>: the answer is about 8,400 per arm. If ClinicFlow sends 200 reminders a week, split across two arms, that test takes well over a year. That is a finding about the plan, not about the idea.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Run the four commands. Write one sentence on what each simulated rate tells you.</li>
+<li>Run <code>samplesize 0.30 0.32</code> and <code>samplesize 0.30 0.375</code>. How many times larger is the first? Divide users per arm by your weekly volume per arm to get weeks.</li>
+<li>Run <code>samplesize 0.30 0.375 0.05 0.9</code>. What does asking for more power cost?</li>
+<li>Write a design for one ClinicFlow change: baseline (and where it comes from), the smallest change you would act on, alpha, power, users per arm, expected duration, and the decision rule from Day 19.</li>
+<li>Add a test that checks <code>sample_size_per_arm</code> on an input you can compute by hand.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Which input to the calculator is a business decision, and who should make it?</li>
+<li>Why does a small sample usually produce "not significant" even when the change is real?</li>
+<li>What do you do when the needed sample would take longer than you can wait?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Choosing the minimum effect after seeing the result. Using a baseline from a different season or segment. Picking the sample size to fit the calendar instead of the effect. Reading "not significant" from an underpowered test as "no effect". Running several variants without adding users for each.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.evanmiller.org/ab-testing/sample-size.html">Sample Size Calculator, Evan Miller</a>. Ask your analyst how your team picks the minimum detectable effect and what power and alpha it uses.</p>
+<h2>Sources</h2>
+<p>[S27] [S28]</p>

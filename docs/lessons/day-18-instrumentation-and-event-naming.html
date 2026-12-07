@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 18: Instrumentation and event naming</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 18: Instrumentation and event naming</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> a small tracking plan with a naming rule you can check automatically</p>
+<h2>Learn</h2>
+<p>Every metric in Days 11 and 17 is only as good as the events behind it. Instrumentation is the work of deciding what the product records, and naming is how people find it later. Segment's tracking plan guide gives three practices worth copying [S26]:
+- <strong>Start from business objectives.</strong> Document the outcomes you want, then track the actions that tell you whether you are getting them. Segment suggests starting with fewer events tied to an objective and adding more as questions come up [S26].
+- <strong>Pick a casing convention and enforce it.</strong> Segment recommends Title Case for event names and snake_case for property names [S26].
+- <strong>Pick an event name structure.</strong> Segment uses an Object plus Action pattern, such as <code>Blog Post</code> + <code>Read</code> [S26].</p>
+<p>How to use that:
+- <strong>The convention matters less than having one.</strong> The ClinicFlow sample log uses snake_case verbs such as <code>send_reminder</code>. Segment's own advice is Title Case. Either works if the whole plan follows it. That is why the lint tool in this lesson takes the convention as a choice. Whether your team follows Segment's recommendation is a team decision, not a rule.
+- <strong>Names that differ only by case or separator are bugs.</strong> <code>send_reminder</code> and <code>send-reminder</code> will split one behavior into two rows in every report.
+- <strong>A plan and a log can disagree both ways.</strong> An event in the log but not the plan is undocumented. An event in the plan but never seen is broken, not shipped, or renamed. Both need an owner.
+- <strong>Write down the question each event answers.</strong> If nobody can name the question, do not track it yet. This is an author heuristic, not a standard.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Run the check against the sample log:</p>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli events data/clinicflow_events.csv
+PYTHONPATH=src python -m pogs.cli events data/clinicflow_events.csv title</code></p>
+<p>The first run passes the snake_case convention and shows one finding: <code>cancel_appointment</code> is in the plan but never appears in the log. A planned event with zero rows means either the app never sends it or it was named differently. You cannot measure no-show recovery until that is settled. The second run checks the same names against the Title Case convention and fails all five, which shows that a "failure" depends on the rule you chose. The data is fictional.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Run both commands. Write one sentence on why the second fails.</li>
+<li>Pick one convention for ClinicFlow and write why, in two lines.</li>
+<li>Add a new event to <code>CLINICFLOW_PLAN</code> in <code>src/pogs/events.py</code> for a question in your Day 5 goal. Add the properties it needs, all snake_case.</li>
+<li>Add a test in <code>tests/test_code.py</code> that fails if two planned events differ only by case or separator.</li>
+<li>Name one event in a product you use that you suspect is never fired. How would you check?</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>What is the difference between an event name and a property name?</li>
+<li>Why are <code>send_reminder</code> and <code>send-reminder</code> a problem even though both are readable?</li>
+<li>Which business objective does each event in your plan serve?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Tracking everything "just in case". Renaming events without telling analysts. Letting each engineer pick a style. Treating a passing lint as proof the data is correct; it checks names, not whether the event fires at the right moment.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices">Segment tracking plan best practices</a>. Ask your engineers how events are tested before release.</p>
+<h2>Sources</h2>
+<p>[S26]</p>

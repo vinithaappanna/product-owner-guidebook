@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 19: A/B test basics and common errors</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 19: A/B test basics and common errors</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 75 min  <strong>Output:</strong> a one-paragraph test plan that fixes the sample size and the decision rule before launch</p>
+<h2>Learn</h2>
+<p>An A/B test splits users into two groups, shows each a different version, and compares a metric. The dashboard question is: if there were no real difference, how often would we see a gap this large by chance? That answer is the significance level. Evan Miller points out that the calculation assumes the sample size was fixed in advance. If you instead keep checking and stop when the result looks significant, the reported significance levels stop meaning what they say [S27].</p>
+<p>How to use that:
+- <strong>Fix the sample size before launch.</strong> Write "we will stop after N users per arm" in the plan. Decide N from the smallest change you would act on (Day 20 covers this).
+- <strong>Do not stop early on a good-looking result.</strong> Repeated looks raise the rate of false positives: you will call more no-difference tests significant, though not the reverse [S27]. Run <code>peeking</code> below to see the size of the effect.
+- <strong>Write the decision rule first.</strong> Which metric decides, which direction counts, what you will do if it is flat. An author heuristic: if you cannot say what you would do with each outcome, do not run the test.
+- <strong>One test is not proof of a mechanism.</strong> A significant result says the gap was unlikely under no difference. It does not say why it happened or that it will hold next quarter.</p>
+<p>The code in <code>src/pogs/abtest.py</code> is a normal-approximation z-test for two conversion rates and a seeded simulation, for learning. A real team should use its experimentation platform and ask an analyst to review the design. The numbers below are fictional.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>Suppose a new reminder wording is tried on 400 patients per arm, and 120 confirm with wording A and 150 with B:</p>
+<p><code>bash
+PYTHONPATH=src python -m pogs.cli abtest 120 400 150 400
+PYTHONPATH=src python -m pogs.cli peeking 10
+PYTHONPATH=src python -m pogs.cli peeking 1</code></p>
+<p>The first command gives 30.0% vs 37.5%, z about 2.24 and p about 0.025. That is a fair result only if the 400 per arm was the plan from the start. The second runs 400 simulated tests where A and B are identical, checked 10 times. Looked at once at the end, about 5% come out "significant", as designed. Stopping at the first significant look, about 20% do in this simulation, with a few points of simulation noise. Every one of those is a false win. The third command, with a single look, shows the two rates match. Miller's own worked example is in [S27]; its setup differs from this simulation, so compare the pattern and not the figures.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Run the three commands. Write one sentence on why the fixed-sample rate stays near 5% and the stop-at-first rate does not.</li>
+<li>Run <code>peeking 3</code> and then <code>peeking 20</code>. How does the stop-at-first rate change?</li>
+<li>Write a test plan for one change you want to try in ClinicFlow: the metric, N per arm, the stop date, the decision rule and what you will do if the result is flat.</li>
+<li>Add a test that checks <code>two_proportion_z</code> on a case you can compute by hand.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Why does checking a test daily and stopping at the first significant result mislead?</li>
+<li>What must be written down before launch, and by whom?</li>
+<li>What does a significant result not tell you?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Stopping when the dashboard turns green. Changing the success metric after seeing results. Running many variants and reporting the best one. Treating "not significant" as "no effect" when the test was small. Reading a percent "chance to beat control" as a plain probability that B is better.</p>
+<h2>Go deeper</h2>
+<p><a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">How Not To Run an A/B Test, Evan Miller</a>. Ask your analyst how your team decides sample size and handles early looks.</p>
+<h2>Sources</h2>
+<p>[S27]</p>
