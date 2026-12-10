@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 26: Privacy by design for product owners</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 26: Privacy by design for product owners</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> a one-page privacy check for one ClinicFlow feature: what personal data it needs, for what purpose, how long it is kept, who can see it, and who to confirm with</p>
+<h2>Learn</h2>
+<p>Privacy by design means you think about personal data when you design a product, not after it ships. The UK data protection regulator, the ICO, describes it as considering privacy and data protection issues of any system, service, product or process at the design phase and throughout its lifecycle [S37]. For a product owner this becomes questions you ask in refinement and lines you write into stories.</p>
+<p><strong>What the law text says (UK GDPR and EU GDPR share this wording for Article 25).</strong> The controller must put in place appropriate technical and organisational measures, taking into account the state of the art, the cost of implementation, the nature, scope, context and purposes of the processing, and the risks to people's rights and freedoms [S38]. By default, only personal data that is necessary for each specific purpose should be processed, and that applies to the amount of data collected, the extent of its processing, the period of its storage and its accessibility [S38]. The ICO turns this into four things to ask of a feature: what you collect, how far you use it, how long you keep it, and who can get to it [S37].</p>
+<p><strong>Default does not mean everything off.</strong> The ICO says data protection by default does not necessarily require you to switch everything off. It means deciding what is appropriate based on your circumstances and the risks to people [S37]. The ICO also says defaults should offer strong privacy protections [S37].</p>
+<p><strong>What the ICO suggests in practice.</strong> Map what personal information you will use, for what purpose, and the risks. Keep a data map. Ask, in a regular review, whether any change that needs new personal information is necessary. Explore anonymising or pseudonymising. Delete information that is no longer needed, for example with a retention schedule. Limit access by role and have a process to give or remove access when staff change roles. Give people choices in plain language, and avoid design that nudges people toward a choice [S37]. The ICO also says that if your use of personal information is likely to result in a high risk to people, you must complete a data protection impact assessment (DPIA) [S37].</p>
+<p><strong>Who is responsible.</strong> The ICO says the controller, the organisation that decides how and why personal information is used, is responsible for design and default. Processors do not carry the duty directly, but the controller must only use processors that give sufficient guarantees [S37].</p>
+<p>Author heuristics, not part of the sources: (1) Add a "personal data" line to every story that touches a user, a patient or a payment: which fields, why each is needed, how long it is kept. (2) If you cannot say why a field is needed, drop it from the first release. (3) Ask engineering for the retention rule before you ask for the feature. (4) Write the default setting into the acceptance criteria. (5) Keep one named person who confirms privacy questions.</p>
+<p><strong>Law and sector rules.</strong> This lesson quotes the general UK and EU GDPR design rule and the ICO's guidance. It does not say which law applies to your product. That depends on where your users are, your sector and your role. Health data usually has extra rules. Confirm with your privacy, legal or compliance contact before you state any legal obligation. Note also that the ICO has said its guidance is under review after a 2025 law change [S37], so check the current version.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>The team wants a feature that texts appointment reminders. The first draft collects date of birth, home address and a free-text "reason for visit" so the message can feel personal. You ask the purpose of each field. Reminders need a phone number, an appointment time and a clinic name. Date of birth, home address and the reason for visit are not needed for that purpose, so by the default rule they are out of the first release [S38]. You write three acceptance criteria: "The reminder uses only phone number, appointment time and clinic name. Message text does not include the reason for visit. Phone numbers are deleted 30 days after the appointment, unless the legal or compliance contact confirms a different period." The 30 days is a placeholder for the team to confirm, not a rule from the sources. You also add: "Reminders are on only for patients who chose them, and the choice is easy to change" [S37]. A reminder text can be read by anyone holding the phone, which is one more reason to keep the content small. You ask the compliance contact whether a DPIA is needed [S37].</p>
+<h2>Exercise</h2>
+<ol>
+<li>Pick one ClinicFlow feature that handles personal data, for example reminders, a patient portal login or a no-show report.</li>
+<li>List every personal data field it would use, and write the specific purpose of each in one line.</li>
+<li>Cross out each field you cannot justify for the first release.</li>
+<li>For the fields left, write who can see them, how long they are kept and what the default setting is.</li>
+<li>Write three acceptance criteria from steps 2 to 4.</li>
+<li>Write one line naming who confirms legal or compliance questions, and one question for them, such as whether a DPIA is needed.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>What four things does the by-default rule apply to?</li>
+<li>Does "by default" mean every feature starts switched off? What does the ICO say?</li>
+<li>Who is responsible for design and default, the controller or the processor?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Collecting a field "in case we need it". Adding privacy review after the design is done. Writing a retention period nobody confirmed. Presenting a consent choice in biased wording. Stating a legal obligation without confirming it.</p>
+<h2>Go deeper</h2>
+<p><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/data-protection-by-design-and-by-default">Data protection by design and by default, ICO</a>. Take the feature you chose and ask your team what the actual retention rule is today.</p>
+<h2>Sources</h2>
+<p>[S37] [S38]</p>

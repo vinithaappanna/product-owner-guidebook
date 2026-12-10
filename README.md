@@ -39,6 +39,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 23 | [Roadmaps: now, next, later](lessons/day-23-roadmaps-now-next-later.md) | Practitioner | A now, next, later roadmap for ClinicFlow with items written as problems |
 | 24 | [Technical debt and quality](lessons/day-24-technical-debt-and-quality.md) | Practitioner | A one-page technical debt note for one ClinicFlow area |
 | 25 | [Accessibility basics](lessons/day-25-accessibility-basics.md) | Practitioner | A one-page accessibility check for one ClinicFlow screen |
+| 26 | [Privacy by design for product owners](lessons/day-26-privacy-by-design.md) | Practitioner | A one-page privacy check for one ClinicFlow feature |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
