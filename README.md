@@ -41,6 +41,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 25 | [Accessibility basics](lessons/day-25-accessibility-basics.md) | Practitioner | A one-page accessibility check for one ClinicFlow screen |
 | 26 | [Privacy by design for product owners](lessons/day-26-privacy-by-design.md) | Practitioner | A one-page privacy check for one ClinicFlow feature |
 | 27 | [Security and risk conversations](lessons/day-27-security-and-risk-conversations.md) | Practitioner | One ClinicFlow risk record with a release decision |
+| 28 | [Retrospectives that change something](lessons/day-28-retrospectives-that-change-something.md) | Practitioner | One improvement with an owner, a measure and a review date |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
