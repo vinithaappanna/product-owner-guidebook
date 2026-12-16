@@ -45,6 +45,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 29 | [Handling conflicting stakeholders](lessons/day-29-handling-conflicting-stakeholders.md) | Practitioner | A backlog decision with trade-offs and a review condition |
 | 30 | [Month-one review and portfolio check](lessons/day-30-month-one-review-and-portfolio-check.md) | Practitioner | A one-page portfolio case and one next decision |
 | 31 | [Product strategy and choices](lessons/day-31-product-strategy-and-choices.md) | Practitioner | A strategy statement with an explicit trade-off |
+| 32 | [Competitive analysis without copying](lessons/day-32-competitive-analysis-without-copying.md) | Practitioner | A comparison of alternatives and a decision to test or defer |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 

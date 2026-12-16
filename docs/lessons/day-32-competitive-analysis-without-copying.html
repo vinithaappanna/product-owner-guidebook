@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 32: Competitive analysis without copying</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 32: Competitive analysis without copying</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 55 min  <strong>Output:</strong> a comparison of three alternatives and a decision about what to test, defer or rule out</p>
+<h2>Learn</h2>
+<p>Start with a user's task, not a competitor's feature list. If the task is changing an appointment already booked with a clinic, a direct rival might manage bookings. A phone call or a message to the clinic might solve the same task without a rival product. Write down what the user could do instead, including staying with the current process.</p>
+<p>The U.S. Small Business Administration recommends identifying competitors by product or service and market segment. Its guidance includes indirect competitors and barriers to entry. It also distinguishes research using existing sources from research that goes directly to consumers to understand their choices [S45]. If a public demo shows a button, that tells you the button exists in the demo. It does not tell you who can use it, what happens after clicking it, or why users choose that product.</p>
+<p><strong>Author heuristic:</strong> For each alternative, record three things separately: what you observed (with date, source and scope); what you think it means for the user; and what you still need to test. When you cannot verify behavior, write "unknown" rather than "missing." Use the same task and starting conditions across alternatives. Do not convert the comparison into a score unless the weights reflect a choice you can explain.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow and all evidence in this example are fictional. The user has an existing appointment, needs to move it after work hours, and wants to know whether the new time is confirmed. The team compares the following alternatives:</p>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Observation in the exercise</th>
+<th>Interpretation to test</th>
+<th>Still unknown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rival booking app</td>
+<td>Public demo lists a "Change appointment" button</td>
+<td>It may let the patient start a change without calling</td>
+<td>Who is eligible and when the change is confirmed</td>
+</tr>
+<tr>
+<td>Call the clinic</td>
+<td>Sample after-hours recording asks the caller to leave a message</td>
+<td>Speaking to staff may help with exceptions during staffed hours</td>
+<td>How quickly a callback arrives and what the caller hears then</td>
+</tr>
+<tr>
+<td>Send a portal message</td>
+<td>Sample portal acknowledges receipt of the request</td>
+<td>The acknowledgment may help users know the request was received</td>
+<td>Whether users mistake receipt for confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>The team does not copy the rival's button label or add a messaging inbox. It runs a mock appointment-change task with a booking where one alternate slot is permitted and another booking where no self-service option is permitted. It asks participants to state whether the booking changed and what they would do next. If people mistake the request receipt for confirmation, the team revises the status copy before expanding the flow. If staff-only cases dominate in the clinics it serves, it revisits the target group or the handoff before promising self-service.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Pick one user, a task and a starting constraint. Write what would count as success from the user's point of view.</li>
+<li>Pick three alternatives, including the status quo or manual process. For each, save one fictional or publicly observable example and note its date and scope. Use no private or patient data.</li>
+<li>Write one interpretation and one unknown per alternative. Check that your observations alone do not claim popularity or effectiveness.</li>
+<li>Pick one test or a decision to defer. Name the evidence that would change your decision.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Why is leaving a voicemail an alternative even though it is not a competing app?</li>
+<li>What is known from the rival's public demo, and what would you still need to verify?</li>
+<li>How would the team test whether "request received" is being mistaken for "booking confirmed"?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Comparing two products from different market segments without saying so. Treating a feature you cannot see as absent. Comparing a public demo to a full production workflow as if both were equally known. Copying a screen without asking which user problem it solves.</p>
+<h2>Go deeper</h2>
+<p>Read the <a href="https://www.sba.gov/counseling/plan-your-business/">market research and competitive analysis section of the SBA's planning guide</a>. Revisit your comparison and add one indirect alternative you missed. Use a short task-based interview to check how people choose between the alternatives instead of asking which feature they want copied.</p>
+<h2>Sources</h2>
+<p>[S45]</p>
