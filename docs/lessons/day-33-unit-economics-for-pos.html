@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 33: Unit economics for POs</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 33: Unit economics for POs</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 55 min  <strong>Output:</strong> a small break-even model and a decision that changes when one assumption changes</p>
+<h2>Learn</h2>
+<p>A product owner needs to know what counts as one unit before comparing revenue and cost. For a product sold to clinics on a monthly plan, one unit could be one paying clinic for one month. Do not subtract the cost of supporting one appointment from the revenue of serving one clinic for a month. Convert both to the same unit and period first.</p>
+<p>The U.S. Small Business Administration defines break-even as the point where total revenue equals total cost. For one product with a constant selling price and variable cost per unit, its formula is fixed costs divided by selling price per unit minus variable cost per unit [S46]. In this lesson, call that difference the contribution per unit: the dollars one unit leaves to cover fixed costs. If contribution is positive and units are sold in whole numbers, round the break-even volume up to the next whole unit when needed. If contribution is zero or negative and fixed costs are positive, no amount of volume breaks even under these assumptions.</p>
+<p><strong>Author heuristic:</strong> Put the unit, period and assumptions above the calculation. Split costs that rise with each unit from costs that stay fixed over the range you are modeling. Label estimates and unknowns. Recalculate with one important input changed, then decide what you would measure before making a backlog or launch decision.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow is fictional. The team models one paying clinic-month for its appointment-change product. It assumes $150 in revenue, $50 in variable costs (including support), and $4,800 in fixed costs per month at the volume shown. It excludes one-time build costs and assumes no change in price, clinic mix or staffing within this range. None of these numbers is a quote or a market estimate.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Revenue per clinic-month</th>
+<th style="text-align: right;">Variable cost per clinic-month</th>
+<th style="text-align: right;">Contribution per clinic-month</th>
+<th style="text-align: right;">Clinic-months needed per month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base case</td>
+<td style="text-align: right;">$150</td>
+<td style="text-align: right;">$50</td>
+<td style="text-align: right;">$100</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Support costs $20 more per clinic-month</td>
+<td style="text-align: right;">$150</td>
+<td style="text-align: right;">$70</td>
+<td style="text-align: right;">$80</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+<p>At 50 paying clinics, the base case contributes $5,000 toward the $4,800 monthly fixed costs, leaving $200 in this model. The higher-support case contributes $4,000, leaving an $800 shortfall. The team does not tell stakeholders the product is profitable. It measures support minutes per clinic-month in a small pilot before committing to a broader rollout. If adding more clinics would require a new fixed staffing cost, it models that step separately instead of assuming the same $4,800 holds at every volume.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Choose a fictional product. Define a unit, a period, and the range where your cost assumptions apply.</li>
+<li>Write down revenue and variable cost per unit and fixed cost for that same period. Name one cost you left out and say why.</li>
+<li>Calculate contribution, break-even volume and the modeled surplus or shortfall at one realistic volume for your example.</li>
+<li>Change one cost assumption. Write a decision that might change with the result and one measurement that could reduce the uncertainty.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Why can't you compare per-appointment support cost directly with per-clinic monthly revenue?</li>
+<li>Does positive contribution per unit mean the product covers fixed costs at its current volume?</li>
+<li>What happens to the break-even volume when variable cost rises and price stays the same?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Mixing one-time costs with monthly figures without saying how. Using an average that hides a high-support group. Assuming fixed costs stay flat at any volume. Treating a planning estimate as realized profit or using a break-even number to claim customers are willing to pay.</p>
+<h2>Go deeper</h2>
+<p>Read the <a href="https://www.sba.gov/counseling/plan-your-business/">break-even point section of the SBA's planning guide</a>. Try the same example with a fixed staffing step at 55 clinics, and check whether each answer is valid at the volume where you calculated it.</p>
+<h2>Sources</h2>
+<p>[S46]</p>
