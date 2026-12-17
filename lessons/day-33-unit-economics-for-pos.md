@@ -5,14 +5,14 @@
 ## Learn
 A product owner needs to know what counts as one unit before comparing revenue and cost. For a product sold to clinics on a monthly plan, one unit could be one paying clinic for one month. Do not subtract the cost of supporting one appointment from the revenue of serving one clinic for a month. Convert both to the same unit and period first.
 
-The U.S. Small Business Administration defines break-even as the point where total revenue equals total cost. For one product with a constant selling price and variable cost per unit, its formula is fixed costs divided by selling price per unit minus variable cost per unit [S46]. In this lesson, call that difference the contribution per unit: the dollars one unit leaves to cover fixed costs. If contribution is positive and units are sold in whole numbers, round the break-even volume up to the next whole unit when needed. If contribution is zero or negative and fixed costs are positive, no amount of volume breaks even under these assumptions.
+The U.S. Small Business Administration defines break-even as the point where total revenue equals total cost. For one product with a constant selling price and variable cost per unit, its formula is fixed costs ÷ (selling price per unit minus variable cost per unit) [S46]. In this lesson, call that difference the contribution per unit: the dollars one unit leaves to cover fixed costs. If contribution is positive and units are sold in whole numbers, round the break-even volume up to the next whole unit when needed. If contribution is zero or negative and fixed costs are positive, no amount of volume breaks even under these assumptions.
 
 **Author heuristic:** Put the unit, period and assumptions above the calculation. Split costs that rise with each unit from costs that stay fixed over the range you are modeling. Label estimates and unknowns. Recalculate with one important input changed, then decide what you would measure before making a backlog or launch decision.
 
 ## Example (ClinicFlow)
 ClinicFlow is fictional. The team models one paying clinic-month for its appointment-change product. It assumes $150 in revenue, $50 in variable costs (including support), and $4,800 in fixed costs per month at the volume shown. It excludes one-time build costs and assumes no change in price, clinic mix or staffing within this range. None of these numbers is a quote or a market estimate.
 
-| Scenario | Revenue per clinic-month | Variable cost per clinic-month | Contribution per clinic-month | Clinic-months needed per month |
+| Scenario | Revenue per clinic-month | Variable cost per clinic-month | Contribution per clinic-month | Paying clinics to break even |
 | --- | ---: | ---: | ---: | ---: |
 | Base case | $150 | $50 | $100 | 48 |
 | Support costs $20 more per clinic-month | $150 | $70 | $80 | 60 |
