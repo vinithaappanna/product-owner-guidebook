@@ -47,6 +47,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 31 | [Product strategy and choices](lessons/day-31-product-strategy-and-choices.md) | Practitioner | A strategy statement with an explicit trade-off |
 | 32 | [Competitive analysis without copying](lessons/day-32-competitive-analysis-without-copying.md) | Practitioner | A comparison of alternatives and a decision to test or defer |
 | 33 | [Unit economics for POs](lessons/day-33-unit-economics-for-pos.md) | Practitioner | A break-even model and an assumption to test |
+| 34 | [Pricing and packaging basics](lessons/day-34-pricing-and-packaging-basics.md) | Practitioner | A two-package comparison and a pricing assumption to test |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
