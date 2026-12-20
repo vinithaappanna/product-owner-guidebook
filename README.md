@@ -49,6 +49,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 33 | [Unit economics for POs](lessons/day-33-unit-economics-for-pos.md) | Practitioner | A break-even model and an assumption to test |
 | 34 | [Pricing and packaging basics](lessons/day-34-pricing-and-packaging-basics.md) | Practitioner | A two-package comparison and a pricing assumption to test |
 | 35 | [Go-to-market and launches](lessons/day-35-go-to-market-and-launches.md) | Practitioner | A pilot launch plan and an expand, hold, or rollback decision |
+| 36 | [Customer support as a research source](lessons/day-36-customer-support-as-a-research-source.md) | Practitioner | A ticket-analysis brief and one research question |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
