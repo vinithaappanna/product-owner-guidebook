@@ -50,6 +50,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 34 | [Pricing and packaging basics](lessons/day-34-pricing-and-packaging-basics.md) | Practitioner | A two-package comparison and a pricing assumption to test |
 | 35 | [Go-to-market and launches](lessons/day-35-go-to-market-and-launches.md) | Practitioner | A pilot launch plan and an expand, hold, or rollback decision |
 | 36 | [Customer support as a research source](lessons/day-36-customer-support-as-a-research-source.md) | Practitioner | A ticket-analysis brief and one research question |
+| 37 | [Build, buy or partner](lessons/day-37-build-buy-or-partner.md) | Practitioner | A sourcing decision and a test that could change it |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
