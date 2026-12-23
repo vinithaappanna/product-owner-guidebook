@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 39: Metrics trees and diagnostic analysis</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 39: Metrics trees and diagnostic analysis</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> a one-page metric tree and a diagnosis note</p>
+<h2>Learn</h2>
+<p>A metric tree shows one outcome at the top and the smaller things you think move it underneath. It helps a team decide where to look when the top number changes.</p>
+<p>A related tool is the driver diagram. NHS improvement guidance for commissioners describes it as a simplified model that breaks one improvement goal into primary and secondary drivers, and says each driver needs its own definition that can be measured [S52]. It was written for health service improvement, and borrowing it for product metrics is this guide's own adaptation. A branch is a belief about what matters. It is not proof of cause.</p>
+<p>GOV.UK service guidance asks teams to start metrics from the purpose of the service, to use segments and trends over time for context, and to combine metrics with user research [S53].</p>
+<p><strong>Author heuristic:</strong> When a top number moves, check in this order. (1) Did the definition, tracking or data delivery change? (2) Did the mix of users or cases change? (3) Did the rate inside each group change? (4) What did users and staff see? Write down what you ruled out as well as what you found.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow is fictional, and so are these numbers. The team tracks the share of booked appointments that are confirmed 24 hours ahead. It fell from 74% to 66% in a week.</p>
+<p>Tree:</p>
+<ul>
+<li>Share of appointments confirmed</li>
+<li>Booked with a reminder delivered: how many get confirmed?</li>
+<li>Booked without a delivered reminder: how many get confirmed another way?</li>
+<li>Mix: which clinic types do the appointments come from?</li>
+</ul>
+<p>Split by clinic type:</p>
+<table>
+<thead>
+<tr>
+<th>Clinic type</th>
+<th>Last week</th>
+<th>This week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Established</td>
+<td>640 of 800 (80%)</td>
+<td>480 of 600 (80%)</td>
+</tr>
+<tr>
+<td>New</td>
+<td>100 of 200 (50%)</td>
+<td>312 of 600 (52%)</td>
+</tr>
+<tr>
+<td>All</td>
+<td>740 of 1,000 (74%)</td>
+<td>792 of 1,200 (66%)</td>
+</tr>
+</tbody>
+</table>
+<p>The total fell 8 points, yet neither group got worse. New clinics went from 20% of appointments to 50%. Apply last week's rates to this week's mix: (600 x 80% + 600 x 50%) / 1,200 = 65%. So the change in mix accounts for 9 points down (74% to 65%), and the change in rates inside the groups accounts for 1 point up (65% to 66%). The split depends on which week you hold fixed, so state your choice.</p>
+<p>This does not explain why new clinics confirm less. The next step is to watch how two new clinics set up reminders and ask schedulers what gets in the way. The team also reports the two groups separately, so a growing share of new clinics does not hide or imitate a product problem.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Pick one outcome. Write its numerator, denominator, time window and data source, then add two levels of drivers under it.</li>
+<li>Mark each branch as measured, measurable but not yet tracked, or a belief you cannot measure yet.</li>
+<li>Take a change in the top number (real or invented). Split it by one group and calculate the result at the old rates with the new mix.</li>
+<li>Write a five-line note: what moved, what you ruled out, what the split shows, what you still do not know, and what you will check next.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Can an overall rate fall while every group's rate holds or rises? Show how.</li>
+<li>Which of your branches is a measured number and which is a guess?</li>
+<li>What would you check before telling anyone the product got worse?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Treating a branch as proven cause. Comparing rates without counts. Adding up percentages from groups of different sizes. Explaining a drop before checking the tracking. Building a tree so large that nobody uses it.</p>
+<h2>Go deeper</h2>
+<p>Read <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service">How to set performance metrics for your service</a>, then cards 5.1 and 5.2 of <a href="https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2017/11/NHSI_An-improvement-framework-for-commissioners.pdf">An Improvement Framework for Commissioners</a>.</p>
+<h2>Sources</h2>
+<p>[S52] [S53]</p>
