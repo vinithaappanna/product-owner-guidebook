@@ -53,6 +53,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 37 | [Build, buy or partner](lessons/day-37-build-buy-or-partner.md) | Practitioner | A sourcing decision and a test that could change it |
 | 38 | [Platform and API products](lessons/day-38-platform-and-api-products.md) | Practitioner | A first-integration journey and a change plan |
 | 39 | [Metrics trees and diagnostic analysis](lessons/day-39-metrics-trees-and-diagnostic-analysis.md) | Practitioner | A one-page metric tree and a diagnosis note |
+| 40 | [Cohort analysis and segmentation](lessons/day-40-cohort-analysis-and-segmentation.md) | Practitioner | A cohort table and a note on what it can and cannot show |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 40: Cohort analysis and segmentation</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 40: Cohort analysis and segmentation</h1>
+<p><strong>Level:</strong> Practitioner  <strong>Time:</strong> 60 min  <strong>Output:</strong> a cohort table and a note on what it can and cannot show</p>
+<h2>Learn</h2>
+<p>A segment is a group you pick by a shared trait, such as clinic size. A cohort is a group that shares a starting point or characteristic, which you then follow over time. Google's help page for its Analytics cohort report uses acquisition date as an example of the shared characteristic [S54]. Google is the vendor of that tool, so treat its page as a description of one product.</p>
+<p>The same page shows why you must write your definitions down. In that tool, a cell can count people who returned in that one period, in that period and all earlier ones, or in any period, and these give different numbers from the same behavior. It also bases cohorts on device data only, so one person on two devices may not be counted as one [S54].</p>
+<p><strong>Author heuristic:</strong> Before you read a cohort table, write four things: who enters, on what date, what counts as coming back, and who is in the denominator. Leave a cell blank when a cohort has not had time to reach it. A blank is not a zero.</p>
+<p>Splitting data into small groups can identify people or organisations. UK government statistical guidance on tables from administrative data warns that small counts can create that risk, and that someone may work out a hidden number by comparing tables [S55]. It is written for producers of statistics. Ask your privacy or legal expert what rules apply before you share small segments.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow is fictional, and so are these numbers. A clinic is retained if it sends at least one reminder in its fourth week after starting.</p>
+<table>
+<thead>
+<tr>
+<th>Start month</th>
+<th>Clinics</th>
+<th>Active in week 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>October</td>
+<td>40</td>
+<td>28 of 40 (70%)</td>
+</tr>
+<tr>
+<td>November</td>
+<td>60</td>
+<td>33 of 60 (55%)</td>
+</tr>
+<tr>
+<td>December</td>
+<td>20</td>
+<td>not reached yet</td>
+</tr>
+</tbody>
+</table>
+<p>Week 4 retention for the clinics that have reached it is 61 of 100 (61%). Counting the December clinics as lost would give 61 of 120 (51%), which is wrong.</p>
+<p>Split by how each clinic was set up:</p>
+<table>
+<thead>
+<tr>
+<th>Start month</th>
+<th>Assisted setup</th>
+<th>Self-serve setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>October</td>
+<td>23 of 30 (77%)</td>
+<td>5 of 10 (50%)</td>
+</tr>
+<tr>
+<td>November</td>
+<td>14 of 18 (78%)</td>
+<td>19 of 42 (45%)</td>
+</tr>
+</tbody>
+</table>
+<p>Most of the fall comes with a change in mix: self-serve went from 10 of 40 clinics to 42 of 60. Assisted retention barely moved. Self-serve dropped 5 points, but the October group is only 10 clinics, where one clinic is 10 points.</p>
+<p>This does not show that assisted setup causes retention. Clinics were not assigned at random, and larger clinics may be the ones offered help. The team's next step is to talk to self-serve clinics that stopped, then decide whether to test a change to setup.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Write the four definitions for one product behavior: entry, start date, return event and denominator.</li>
+<li>Build a table with at least three start periods. Mark the cells a cohort has not reached yet as blank.</li>
+<li>Split it by one segment you chose before looking at the results. Show counts next to every percentage.</li>
+<li>Write three lines: what differs, what else could explain it, and what you will check next.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>What would change if your return event counted any visit instead of the task the product is for?</li>
+<li>Which cells in your table are too recent to read?</li>
+<li>Could someone identify a person or organisation from your smallest segment?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Comparing an older cohort's week 8 with a newer cohort's week 4. Treating not-yet-observed as lost. Trying many splits and reporting only the one that looks striking. Showing percentages without counts. Reading a segment difference as a cause.</p>
+<h2>Go deeper</h2>
+<p>Read <a href="https://support.google.com/analytics/answer/9670133">Cohort exploration</a> and compare its three calculation types. Then read the risk assessment section of <a href="https://analysisfunction.civilservice.gov.uk/policy-store/sdc-for-tables-produced-from-administrative-data/">Statistical Disclosure Control for tables produced from administrative data</a>.</p>
+<h2>Sources</h2>
+<p>[S54] [S55]</p>
