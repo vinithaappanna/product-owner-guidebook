@@ -56,6 +56,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 40 | [Cohort analysis and segmentation](lessons/day-40-cohort-analysis-and-segmentation.md) | Practitioner | A cohort table and a note on what it can and cannot show |
 | 41 | [Forecasting and planning under uncertainty](lessons/day-41-forecasting-and-planning-under-uncertainty.md) | Practitioner | A forecast with a range, assumptions and a trigger |
 | 42 | [Writing a strategy memo](lessons/day-42-writing-a-strategy-memo.md) | Practitioner | A two-page memo that asks for one decision |
+| 43 | [Presenting to executives](lessons/day-43-presenting-to-executives.md) | Practitioner | A summary slide, an appendix list and three hard questions |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 
