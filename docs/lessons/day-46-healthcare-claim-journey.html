@@ -1,0 +1,107 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 46: Healthcare: how a claim moves from visit to payment</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 46: Healthcare: how a claim moves from visit to payment</h1>
+<p><strong>Level:</strong> Advanced  <strong>Time:</strong> 75 min  <strong>Output:</strong> a one-page map of a claim's steps, who acts at each one and what can go wrong</p>
+<h2>Learn</h2>
+<p>This lesson covers the United States. Rules differ by payer, state and contract, so confirm anything that affects your product with a billing or compliance expert.</p>
+<p>A claim is a request for payment that you or your provider sends to your health insurer when you get items or services you think are covered [S66].</p>
+<p>A simple path is: check coverage, get approval if the service needs it, give the care, send the claim, check it, decide it, pay it and tell the patient. HHS has adopted standard electronic formats for several of these exchanges under HIPAA [S67]:</p>
+<table>
+<thead>
+<tr>
+<th>Exchange</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligibility and benefit check</td>
+<td>X12 270/271</td>
+</tr>
+<tr>
+<td>Prior authorization and referrals</td>
+<td>X12 278</td>
+</tr>
+<tr>
+<td>Claim</td>
+<td>X12 837</td>
+</tr>
+<tr>
+<td>Claim status question and answer</td>
+<td>X12 276/277</td>
+</tr>
+<tr>
+<td>Payment and remittance advice</td>
+<td>X12 835</td>
+</tr>
+</tbody>
+</table>
+<p>Pharmacy claims use different standards [S67].</p>
+<p><strong>Rejected is not the same as denied.</strong> For Medicare claims sent electronically, CMS describes layers of checks. Failing the first basic check rejects the whole batch for correction. Failing the next level rejects only the claims with errors. Claims that get through are checked against coverage and payment policy, where a claim can be rejected for correction or denied [S68]. Other payers may run their checks differently.</p>
+<p><strong>The answer comes back in two views.</strong> The provider gets a remittance advice that reports each adjustment and its reason. Group codes show who is responsible for an unpaid amount: for example, CO (contractual obligation) points to the provider and PR (patient responsibility) to the patient [S69]. The patient may get an explanation of benefits (EOB), which is not a bill. It can show the provider's charges, the allowed charges, what the insurer paid, what the patient owes and remark codes [S70].</p>
+<p><strong>Charged, allowed and paid are different numbers.</strong> HealthCare.gov defines the allowed amount as the most a plan will pay for a covered service, also called the negotiated rate. It says a preferred provider may not bill you for the difference between its charge and that amount, while another provider may [S71]. Balance billing has further legal limits that depend on the situation, so do not build a rule from this sentence alone.</p>
+<p><strong>Author heuristics:</strong> (1) Give every step a status a user can understand. (2) Keep "we could not read it" apart from "we will not pay it", since the next action differs. (3) Store the reason code as received, and write the plain words next to it. (4) Never label a number "you owe" unless the source says so. (5) Claims data contains health information, so involve your privacy expert before using real records.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow is fictional, and so are these amounts. A clinic wants a screen that answers "Where is my claim?"</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the clinic sees</th>
+<th>What can go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage check</td>
+<td>Plan active, or not confirmed</td>
+<td>Old member ID</td>
+</tr>
+<tr>
+<td>Claim sent</td>
+<td>Waiting for acknowledgement</td>
+<td>Nothing came back</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>Fix and resend, with the error</td>
+<td>Treated as a denial and appealed instead of corrected</td>
+</tr>
+<tr>
+<td>Denied</td>
+<td>Reason shown, review next step</td>
+<td>Deadline missed</td>
+</tr>
+<tr>
+<td>Paid</td>
+<td>Charged 200, allowed 140, insurer paid 112, patient responsibility 28</td>
+<td>Screen shows 60 as owed by the patient</td>
+</tr>
+</tbody>
+</table>
+<p>The last row matters. The 60 between charged and allowed is not automatically the patient's bill. The team shows what the payer's response says and nothing it has to guess.</p>
+<p>The team starts with two statuses it can support, rejected and denied, and a link to the raw response. It adds "paid" after a billing expert checks how the amounts are read.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Pick a visit type. List the eight steps from coverage check to telling the patient, and who acts at each.</li>
+<li>Mark which steps have a standard from the table.</li>
+<li>For three steps, write what can go wrong and what the user should do next.</li>
+<li>Write the labels for rejected and denied so a new front-desk worker would act correctly.</li>
+<li>List two facts you would confirm with a billing or compliance expert before building.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Can you explain rejected and denied in one sentence each?</li>
+<li>Where does each amount on your screen come from?</li>
+<li>Which of your claims about the process apply only to Medicare?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Treating every failure as a denial. Showing the billed charge as the price. Assuming Medicare's process is every payer's process. Inventing a status the data cannot support. Testing with real patient records.</p>
+<h2>Go deeper</h2>
+<p>Read <a href="https://www.cms.gov/medicare/coding-billing/electronic-billing/electronic-healthcare-claims">Electronic Health Care Claims</a> and <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/read-explanation-benefits">How to read a health insurance explanation of benefits</a>.</p>
+<h2>Sources</h2>
+<p>[S66] [S67] [S68] [S69] [S70] [S71]</p>
