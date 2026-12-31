@@ -60,6 +60,7 @@ common mistakes, free resources, and the sources for every framework claim.
 | 44 | [Saying no](lessons/day-44-saying-no.md) | Practitioner | A written no with a reason, an alternative and a revisit date |
 | 45 | [Strategy case study](lessons/day-45-strategy-case-study.md) | Practitioner | A diagnosis, guiding policy, connected actions and one thing to stop |
 | 46 | [Healthcare: how a claim moves from visit to payment](lessons/day-46-healthcare-claim-journey.md) | Advanced | A one-page map of claim steps, owners and failure points |
+| 47 | [Healthcare: prior authorization and denials](lessons/day-47-prior-authorization-and-denials.md) | Advanced | A status list with owner, next action and date for authorizations and denials |
 
 What is coming next is in [`ROADMAP.md`](ROADMAP.md) (Days 20 to 60 are planned).
 

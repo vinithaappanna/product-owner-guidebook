@@ -78,6 +78,11 @@ lesson cites an ID that is not listed here.
 | S69 | [Health Care Payment and Remittance Advice, CMS](https://www.cms.gov/medicare/coding-billing/electronic-billing/health-care-payment-remittance-advice) | Medicare remittance advice: adjustment reasons and group codes such as CO and PR. Medicare only. Read 2026-12-30. |
 | S70 | [How to read a health insurance explanation of benefits, CMS](https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/read-explanation-benefits) | Consumer guidance: an EOB is not a bill and what it lists. Read 2026-12-30. |
 | S71 | [Allowed amount, HealthCare.gov glossary](https://www.healthcare.gov/glossary/allowed-amount/) | US government definitions of allowed amount and balance billing. Read 2026-12-30. |
+| S72 | [Preauthorization, HealthCare.gov glossary](https://www.healthcare.gov/glossary/preauthorization/) | US government definition; says preauthorization is not a promise of coverage. Read 2026-12-31. |
+| S73 | [Appealing a health plan decision, HealthCare.gov](https://www.healthcare.gov/appeal-insurance-company-decision/) | US government overview of internal appeal and external review. Read 2026-12-31. |
+| S74 | [Internal appeals, HealthCare.gov](https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/) | Notice, filing and completion time limits for internal appeals. Does not cover every plan type. Read 2026-12-31. |
+| S75 | [External review, HealthCare.gov](https://www.healthcare.gov/appeal-insurance-company-decision/external-review/) | Time limits for external review; states may have their own process. Read 2026-12-31. |
+| S76 | [CMS Interoperability and Prior Authorization Final Rule CMS-0057-F, fact sheet](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) | CMS summary (17 January 2024) of impacted payers, decision time limits, denial reasons and API dates; prior authorization provisions exclude drugs. A summary, not the rule text. Read 2026-12-31. |
 
 ## Resource links
 

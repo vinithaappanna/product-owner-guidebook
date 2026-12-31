@@ -1,0 +1,98 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 47: Healthcare: prior authorization and denials</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;color:#1b1f24;line-height:1.55}a{color:#1f5fd6}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.3rem .5rem}code{background:#f2f4f7;padding:0 .2rem}</style>
+<p><a href="../index.html">All lessons</a></p>
+<h1>Day 47: Healthcare: prior authorization and denials</h1>
+<p><strong>Level:</strong> Advanced  <strong>Time:</strong> 75 min  <strong>Output:</strong> a status list for an authorization request and a denial, with the owner, next action and date for each</p>
+<h2>Learn</h2>
+<p>This lesson covers the United States. Rules differ by payer, plan type, state and contract, so confirm anything that affects your product with a compliance or billing expert.</p>
+<p>Preauthorization, also called prior authorization, prior approval or precertification, is a plan's decision that a service, treatment, drug or piece of equipment is medically necessary. A plan may require it before you get certain services, except in an emergency. It is not a promise that the plan will cover the cost [S72].</p>
+<p>That last point matters for your wording. "Approved" on your screen can read as "paid for". It does not mean that.</p>
+<p><strong>Denials and appeals.</strong> HealthCare.gov describes two ways to appeal: an internal appeal, where the insurer reviews its own decision, and an external review by an independent third party [S73]. For the plans that page covers [S74]:</p>
+<ul>
+<li>The insurer explains a denial in writing: within 15 days for a prior authorization request, 30 days for care already received and 72 hours for urgent cases.</li>
+<li>The internal appeal must be filed within 180 days of the denial notice.</li>
+<li>The internal appeal is completed within 30 days for care not yet received and 60 days for care already received.</li>
+</ul>
+<p>External review is requested within 4 months of the final denial notice. A standard review is decided within 45 days and an expedited one within 72 hours or less [S75]. These pages do not describe every plan. Medicare and Medicaid have their own processes, so ask which rules apply before you show a deadline.</p>
+<p><strong>A rule that changes the work.</strong> CMS finalized a rule in January 2024 (CMS-0057-F) for certain payers, including Medicare Advantage, Medicaid and CHIP programs and plans, and marketplace plan issuers on the federal exchanges. It does not describe all insurers, and its prior authorization provisions leave out drugs. According to the CMS fact sheet [S76]:</p>
+<ul>
+<li>From 2026, impacted payers give a specific reason for a denied prior authorization.</li>
+<li>From 2026, decisions are due within 72 hours for urgent requests and 7 calendar days for standard ones. Marketplace issuers on the federal exchanges are excluded from these time limits.</li>
+<li>Prior authorization APIs, which can say what documentation is needed and whether a request is approved, denied or needs more information, are generally due from January 1, 2027, with dates that vary by payer type.</li>
+</ul>
+<p>Rules can be changed after a fact sheet is published. Check the current text with your compliance expert.</p>
+<p><strong>Author heuristics:</strong> (1) Show the difference between "not needed", "needed and not sent", "waiting", "approved", "denied" and "more information requested". (2) Store the payer's reason as received and add plain words next to it. (3) Give every open item one owner and one date. (4) Calculate a deadline only from a rule someone has confirmed for that plan, and show where it came from. (5) An authorization and a claim are different records, so do not merge their statuses.</p>
+<h2>Example (ClinicFlow)</h2>
+<p>ClinicFlow is fictional. A clinic keeps authorization requests in a spreadsheet and misses follow-ups. The team defines the statuses first:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Owner</th>
+<th>Next action</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check if needed</td>
+<td>Front desk</td>
+<td>Ask the plan for this service</td>
+<td>Assuming last year's answer still holds</td>
+</tr>
+<tr>
+<td>Needed, not sent</td>
+<td>Nurse</td>
+<td>Send with the documents</td>
+<td>Booking the visit as if approved</td>
+</tr>
+<tr>
+<td>Waiting</td>
+<td>Coordinator</td>
+<td>Follow up on the date set</td>
+<td>No date set at all</td>
+</tr>
+<tr>
+<td>More information requested</td>
+<td>Nurse</td>
+<td>Send what was asked</td>
+<td>Request sits in a shared inbox</td>
+</tr>
+<tr>
+<td>Approved</td>
+<td>Coordinator</td>
+<td>Record what is covered and until when</td>
+<td>Patient reads it as "free"</td>
+</tr>
+<tr>
+<td>Denied</td>
+<td>Clinician</td>
+<td>Read the reason and decide: resend, appeal or change the plan</td>
+<td>Appeal window passes</td>
+</tr>
+</tbody>
+</table>
+<p>The first release has no automatic deadline. It shows the date a person entered and a note on who confirmed the rule. That is less impressive and safer than a countdown built on the wrong plan type.</p>
+<h2>Exercise</h2>
+<ol>
+<li>Pick one service that could need authorization. Write the statuses from first check to final answer.</li>
+<li>Give each status an owner, a next action and a follow-up date rule.</li>
+<li>Write the message a patient sees for "waiting", "approved" and "denied". Remove any promise about cost.</li>
+<li>List which plan types your users have, and what you must confirm about deadlines for each.</li>
+<li>Choose one measure, such as requests with no follow-up date, and say how you would count it.</li>
+</ol>
+<h2>Check yourself</h2>
+<ul>
+<li>Why is an approval not a promise of payment?</li>
+<li>Which of your deadlines come from a confirmed rule, and which are guesses?</li>
+<li>Can a front-desk worker tell what to do next from the status alone?</li>
+</ul>
+<h2>Common mistakes</h2>
+<p>Showing "approved" as "covered". Using one deadline for every plan. Replacing the payer's denial reason with your own summary. Treating a request for more information as a denial. Testing with real patient records.</p>
+<h2>Go deeper</h2>
+<p>Read <a href="https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/">Internal appeals</a> and the <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f">CMS-0057-F fact sheet</a>.</p>
+<h2>Sources</h2>
+<p>[S72] [S73] [S74] [S75] [S76]</p>
