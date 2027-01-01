@@ -83,6 +83,12 @@ lesson cites an ID that is not listed here.
 | S74 | [Internal appeals, HealthCare.gov](https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/) | Notice, filing and completion time limits for internal appeals. Does not cover every plan type. Read 2026-12-31. |
 | S75 | [External review, HealthCare.gov](https://www.healthcare.gov/appeal-insurance-company-decision/external-review/) | Time limits for external review; states may have their own process. Read 2026-12-31. |
 | S76 | [CMS Interoperability and Prior Authorization Final Rule CMS-0057-F, fact sheet](https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f) | CMS summary (17 January 2024) of impacted payers, decision time limits, denial reasons and API dates; prior authorization provisions exclude drugs. A summary, not the rule text. Read 2026-12-31. |
+| S77 | [Summary of the HIPAA Privacy Rule, HHS](https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html) | Who is a covered entity or business associate, what PHI is, treatment, payment and operations, and when written authorization is needed. A summary; the Rule governs. Read 2027-01-01. |
+| S78 | [Minimum Necessary, HHS](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html) | The minimum necessary standard and its exceptions. Read 2027-01-01. |
+| S79 | [De-identification guidance, HHS](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html) | The Expert Determination and Safe Harbor methods. Read 2027-01-01. |
+| S80 | [The access right, health apps, and APIs, HHS](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access-right-health-apps-apis/index.html) | HIPAA protections end once information reaches a patient-chosen app that is neither a covered entity nor a business associate. The page notes it applies only as consistent with a 2020 court order. Read 2027-01-01. |
+| S81 | [Health Breach Notification Rule, final rule, Federal Register (30 May 2024)](https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule) | Scope of the FTC rule outside HIPAA and that a breach includes unauthorized disclosures. Read 2027-01-01. |
+| S82 | [16 CFR 318.4, Timeliness of notification, eCFR](https://www.ecfr.gov/current/title-16/section-318.4) | The 60 calendar day outer limit and law enforcement exception. Read 2027-01-01. |
 
 ## Resource links
 
